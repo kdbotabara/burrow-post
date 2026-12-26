@@ -76,5 +76,179 @@
   "heard": "The post office is open.",
   "match": 1.0,
   "seconds": 2.02
+ },
+ "ask-mole-2": {
+  "hash": "75e54c7e09c1",
+  "heard": "More mail for Mole. It is Brex for his chimney. Can you draw a trail for me?",
+  "match": 0.94,
+  "seconds": 5.31
+ },
+ "thanks-mole-2": {
+  "hash": "5aa68d3f218f",
+  "heard": "Bricks, now I can build my chimney.",
+  "match": 1.0,
+  "seconds": 3.83
+ },
+ "smoke-mole": {
+  "hash": "3536e4580064",
+  "heard": "Can you draw the smoke?",
+  "match": 1.0,
+  "seconds": 2.47
+ },
+ "smoke-done-mole": {
+  "hash": "00ac4e939edd",
+  "heard": "Ah, so warm and cozy.",
+  "match": 1.0,
+  "seconds": 3.19
+ },
+ "ask-mole-3": {
+  "hash": "3e1676819cc3",
+  "heard": "Garden seeds for mole. Oh, it is misty this morning. Can you wipe the mist away?",
+  "match": 1.0,
+  "seconds": 5.34
+ },
+ "misty": {
+  "hash": "710d478f6cbd",
+  "heard": "It is misty this morning. Can you wipe the mist away?",
+  "match": 1.0,
+  "seconds": 3.47
+ },
+ "tunnel": {
+  "hash": "24eae57eddc1",
+  "heard": "Down the tunnel I go",
+  "match": 1.0,
+  "seconds": 1.62
+ },
+ "tunnel-out": {
+  "hash": "1f665e770e07",
+  "heard": "Here I am, over here.",
+  "match": 1.0,
+  "seconds": 2.09
+ },
+ "thanks-mole-3": {
+  "hash": "85ec0cb3e2e2",
+  "heard": "Garden seeds. Now I can grow flowers.",
+  "match": 1.0,
+  "seconds": 4.24
+ },
+ "garden-mole": {
+  "hash": "6e30bb009da7",
+  "heard": "Where should my garden go?",
+  "match": 1.0,
+  "seconds": 2.74
+ },
+ "garden-done-mole": {
+  "hash": "8bab84a1b946",
+  "heard": "Oh what a lovely spot.",
+  "match": 1.0,
+  "seconds": 2.53
+ },
+ "ask-frog-1": {
+  "hash": "62c449761de7",
+  "heard": "A letter for Frog. Mole is asking him to live here. Can you draw a trail for me?",
+  "match": 1.0,
+  "seconds": 5.06
+ },
+ "thanks-frog-1": {
+  "hash": "2c4a4a9d2b5f",
+  "heard": "Is that letter for me? I will pack my suitcase.",
+  "match": 1.0,
+  "seconds": 3.2
+ },
+ "move-frog": {
+  "hash": "87d9a3dcf012",
+  "heard": "Here I am, now where shall I live?",
+  "match": 1.0,
+  "seconds": 2.12
+ },
+ "spot-frog": {
+  "hash": "dc17736991bc",
+  "heard": "Perfect, I can splash right here.",
+  "match": 1.0,
+  "seconds": 2.34
+ },
+ "door-frog": {
+  "hash": "ae2190bfc3d1",
+  "heard": "What a wonderful door.",
+  "match": 1.0,
+  "seconds": 1.36
+ },
+ "path-frog": {
+  "hash": "1a6240c3c873",
+  "heard": "Now, can you draw a path to his house?",
+  "match": 1.0,
+  "seconds": 2.58
+ },
+ "welcome-frog": {
+  "hash": "0739847dd931",
+  "heard": "Home sweet home. Thank you trail maker",
+  "match": 1.0,
+  "seconds": 2.22
+ },
+ "road-frog": {
+  "hash": "cb509d3ba899",
+  "heard": "Can you draw a road to my friend Mole? I want to visit him.",
+  "match": 1.0,
+  "seconds": 2.84
+ },
+ "road-done-frog": {
+  "hash": "2d0c86fa8464",
+  "heard": "Frog. Come in, come in.",
+  "match": 1.0,
+  "seconds": 3.16
+ },
+ "ask-frog-2": {
+  "hash": "f4aa8eb0abff",
+  "heard": "Lily pads for frog. It is a long, long trail. Can you draw it for me?",
+  "match": 1.0,
+  "seconds": 5.58
+ },
+ "thanks-frog-2": {
+  "hash": "338b914a1683",
+  "heard": "Lily pads, this is the best day of my life.",
+  "match": 1.0,
+  "seconds": 2.96
+ },
+ "ask-frog-more": {
+  "hash": "a7ad37524912",
+  "heard": "More mail for frog. Can you draw a trail for me?",
+  "match": 1.0,
+  "seconds": 3.11
+ },
+ "thanks-frog-more": {
+  "hash": "d79383d266f7",
+  "heard": "For me, how splendid. Thank you.",
+  "match": 1.0,
+  "seconds": 2.33
+ },
+ "hello-frog": {
+  "hash": "3fa2a78ae4b0",
+  "heard": "Well, hello there.",
+  "match": 1.0,
+  "seconds": 0.93
+ },
+ "letter-l": {
+  "hash": "26b3ca5c5f56",
+  "heard": "It's the letter L.",
+  "match": 1.0,
+  "seconds": 1.2
+ },
+ "letter-t": {
+  "hash": "015d403ba58b",
+  "heard": "This is the letter T.",
+  "match": 1.0,
+  "seconds": 1.73
+ },
+ "letter-n": {
+  "hash": "1d600a530fc0",
+  "heard": "It's the letter N.",
+  "match": 1.0,
+  "seconds": 1.26
+ },
+ "letter-m": {
+  "hash": "83140a0b870a",
+  "heard": "It's the letter M.",
+  "match": 1.0,
+  "seconds": 1.41
  }
 }

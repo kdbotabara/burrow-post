@@ -20,7 +20,11 @@ CAST = {
                   'Excited by everything, sometimes a little out of breath. Talks to the player as a partner who is truly needed, never as a teacher.'),
     'mole': dict(voice=25, name='Fable', pitch=1.04, pace=0.86, about='Soft, round and unhurried. Shy, polite and easily touched, because he is not used to getting mail. '
                  'Thinks before he speaks, then means every word.'),
+    'frog': dict(voice=18, name='Puck', pitch=1.12, pace=0.95, about='Big, bouncy and a little dramatic. Treats every day as opening night. '
+                 'Under the show he is kind, and he is truly fond of Mole. Funny, but never mean or loud.'),
 }
+
+SOUNDS = {'i': 'The short i in "igloo"', 'l': 'The l in "leaf", held: lll', 't': 'The t in "top", short, with no "uh" after it', 'n': 'The n in "nest", held: nnn', 'm': 'The m in "moon", held: mmm'}
 
 def read_lines(page):
     code = re.search(r'const LINES = (\{.*?\n\});', page, re.S).group(1)
@@ -37,7 +41,7 @@ def write_log(lines):
                 '| ID | Line | When it is heard | How to say it |', '|---|---|---|---|']
         out += [f'| `{k}` | **{v["text"]}** | {v["when"]} | {v["how"]} |' for k, v in mine.items()] + ['']
     out += ['## Still needed from a person', '', 'Computer voices often say letter sounds badly, so the game leaves them out until they are recorded.', '',
-            '| ID | Sound | When it is heard |', '|---|---|---|', '| `sound-i` | The short i in "igloo" | Between `reveal` and `letter-i` |', '']
+            '| ID | Sound | When it is heard |', '|---|---|---|', *[f'| `sound-{k}` | {v} | Between `reveal` and `letter-{k}` |' for k, v in SOUNDS.items()], '']
     LOG.write_text('\n'.join(out))
 
 def words(t): return re.sub(r"[^a-z ]", '', t.lower().replace("it's", 'it is').replace("i'm", 'i am').replace('-', ' ')).split()
@@ -96,6 +100,7 @@ def main():
     todo = {k: v for k, v in spoken.items() if '--all' in sys.argv or k not in clips or state.get(k, {}).get('hash') != key(v)}
     for id, info, data in make(todo, sys.argv[1]) if todo else []: clips[id], state[id] = data, info
     clips, state = {k: clips[k] for k in spoken}, {k: state[k] for k in spoken}
+    page = PAGE.read_text()                     # read again: it may have been edited while the clips were made
     PAGE.write_text(block.sub(lambda _: '<script>const VOICES = ' + json.dumps(clips, indent=0) + ';</script>', page))
     STATE.write_text(json.dumps(state, indent=1) + '\n')
     print(f'{len(todo)} made, {len(clips)} clips, page is {PAGE.stat().st_size // 1024} KB')

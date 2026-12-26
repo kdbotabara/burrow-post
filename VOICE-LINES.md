@@ -8,7 +8,7 @@ The clips in the game now are computer-made stand-ins. To replace one, record it
 
 Small, bright and quick. Runs the meadow's first post office and is very proud of it. Excited by everything, sometimes a little out of breath. Talks to the player as a partner who is truly needed, never as a teacher.
 
-*Stand-in voice: Kokoro "Heart", 6 lines.*
+*Stand-in voice: Kokoro "Heart", 19 lines.*
 
 | ID | Line | When it is heard | How to say it |
 |---|---|---|---|
@@ -18,12 +18,25 @@ Small, bright and quick. Runs the meadow's first post office and is very proud o
 | `letter-i` | **It's the letter I!** | Right after the line above, for the letter I. Later: say the letter sound first, then this. | Delighted. The letter name is slow and very clear. |
 | `path-mole` | **Now, can you draw a path to his door?** | Right after the line above. She draws the path from the burrow to the new door. | Bright and inviting. An invitation, not an instruction. |
 | `burrow` | **The post office is open!** | She taps the burrow. Two soft knocks play first. | Proud and sing-song. It is the bunny's own post office. |
+| `ask-mole-2` | **More mail for Mole! It is bricks for his chimney! Can you draw a trail for me?** | She starts the second delivery, the letter L. | Pretending the bricks are heavy, but thrilled anyway. |
+| `ask-mole-3` | **Garden seeds for Mole! Oh, it is misty this morning! Can you wipe the mist away?** | She starts the third delivery, the letter T. Morning mist lies on the path. | Starts busy, then stops and looks around in wonder. The mist is pretty, not scary. |
+| `misty` | **It is misty this morning! Can you wipe the mist away?** | A later delivery that has mist on the path. | Pleased, as if greeting the mist like an old friend. |
+| `tunnel` | **Down the tunnel I go!** | The first line of the T is done, and the bunny hops into the tunnel. | Gleeful, like the top of a slide. |
+| `tunnel-out` | **Here I am! Over here!** | The bunny pops out at the start of the second line of the T. | Playful, like hide and seek. Calls to her from across the meadow. |
+| `ask-frog-1` | **A letter for Frog! Mole is asking him to live here! Can you draw a trail for me?** | She starts the fourth delivery, the letter n. Frog does not live in the village yet. | Barely able to keep the good news in. |
+| `path-frog` | **Now, can you draw a path to his house?** | Right after the line above. She draws the path from the burrow to his door. | Bright and inviting, amused by how Frog carries on. |
+| `ask-frog-2` | **Lily pads for Frog! It is a long, long trail! Can you draw it for me?** | She starts the fifth delivery, the letter m. | An adventure. "Long, long" stretches out, and sounds exciting, not hard. |
+| `ask-frog-more` | **More mail for Frog! Can you draw a trail for me?** | She starts a later delivery to Frog. | Cheerful and busy, like a proud little postal worker. |
+| `letter-l` | **It's the letter L!** | Right after the "reveal" line, for the letter L. Later: say the letter sound first, then this. | Delighted. The letter name is slow and very clear. |
+| `letter-t` | **This is the letter T!** | Right after the "reveal" line, for the letter T. Later: say the letter sound first, then this. | Delighted. The letter name is slow and very clear. |
+| `letter-n` | **It's the letter N!** | Right after the "reveal" line, for the letter n. Later: say the letter sound first, then this. | Delighted. The letter name is slow and very clear. |
+| `letter-m` | **It's the letter M!** | Right after the "reveal" line, for the letter m. Later: say the letter sound first, then this. | Delighted. The letter name is slow and very clear. |
 
 ## Mole
 
 Soft, round and unhurried. Shy, polite and easily touched, because he is not used to getting mail. Thinks before he speaks, then means every word.
 
-*Stand-in voice: Kokoro "Fable", 7 lines.*
+*Stand-in voice: Kokoro "Fable", 14 lines.*
 
 | ID | Line | When it is heard | How to say it |
 |---|---|---|---|
@@ -34,6 +47,31 @@ Soft, round and unhurried. Shy, polite and easily touched, because he is not use
 | `door-mole` | **I love that door!** | She picks the color of his front door. | Warm and delighted, with weight on "love". |
 | `welcome-mole` | **I'm home! Thank you, Trail Maker!** | Mole has walked along her path and moved in. | The happiest he ever sounds: a contented sigh on "home". "Trail Maker" is her title, so say it with respect. |
 | `hello-mole` | **Hello, hello!** | She taps his house, or taps Mole or his mailbox when he has no mail waiting. | Cozy and friendly, like a neighbor leaning out of a window. |
+| `thanks-mole-2` | **Bricks! Now I can build my chimney!** | Mole gets the bricks, and he dances. | Quiet joy that grows. He has been cold and never said so. |
+| `smoke-mole` | **Can you draw the smoke?** | The new chimney is on his roof. She draws smoke coming out. | A small, curious request, almost a whisper. |
+| `smoke-done-mole` | **Ah! So warm and cozy!** | She has drawn the smoke. | A long, happy sigh, as if holding cold paws to a fire. |
+| `thanks-mole-3` | **Garden seeds! Now I can grow flowers!** | Mole gets the seeds, and he dances. | Dreamy. He can already see the flowers. |
+| `garden-mole` | **Where should my garden go?** | Garden places appear in the village. She taps one. | He truly wants her opinion. |
+| `garden-done-mole` | **Oh, what a lovely spot!** | She has chosen, and the garden pops up. | Charmed. Weight on "lovely". |
+| `road-done-frog` | **Frog! Come in, come in!** | Frog has hopped along the new road to Mole's house. | Surprised and overjoyed. His first ever visitor. |
+
+## Frog
+
+Big, bouncy and a little dramatic. Treats every day as opening night. Under the show he is kind, and he is truly fond of Mole. Funny, but never mean or loud.
+
+*Stand-in voice: Kokoro "Puck", 9 lines.*
+
+| ID | Line | When it is heard | How to say it |
+|---|---|---|---|
+| `thanks-frog-1` | **Is that letter for me? I will pack my suitcase!** | Frog reads the letter, and he dances. | Grand and dramatic, like an actor who just got the part. |
+| `move-frog` | **Here I am! Now, where shall I live?** | Frog arrives at the burrow with his suitcase. | A big entrance. He has clearly practiced it. |
+| `spot-frog` | **Perfect! I can splash right here!** | She picks where Frog will live, and his house pops up. | Bouncing on the spot. |
+| `door-frog` | **What a wonderful door!** | She picks the color of his front door. | Showing it off to an invisible crowd. |
+| `welcome-frog` | **Home, sweet home! Thank you, Trail Maker!** | Frog has hopped along her path and moved in. | Sings the first part, then says the thank-you sincerely. |
+| `road-frog` | **Can you draw a road to my friend Mole? I want to visit him!** | Frog has moved in. She draws a road from his door to Mole's. | For once not showing off. He really likes Mole. |
+| `thanks-frog-2` | **Lily pads! This is the best day of my life!** | Frog gets the lily pads, and he dances. They appear on his pond. | Overcome. He says this about most days. |
+| `thanks-frog-more` | **For me? How splendid! Thank you!** | Frog gets any later parcel, and he dances. | Pretends to be surprised, very badly. |
+| `hello-frog` | **Well, hello there!** | She taps his house, or taps Frog or his mailbox when he has no mail waiting. | As if greeting a fan. |
 
 ## Still needed from a person
 
@@ -42,3 +80,7 @@ Computer voices often say letter sounds badly, so the game leaves them out until
 | ID | Sound | When it is heard |
 |---|---|---|
 | `sound-i` | The short i in "igloo" | Between `reveal` and `letter-i` |
+| `sound-l` | The l in "leaf", held: lll | Between `reveal` and `letter-l` |
+| `sound-t` | The t in "top", short, with no "uh" after it | Between `reveal` and `letter-t` |
+| `sound-n` | The n in "nest", held: nnn | Between `reveal` and `letter-n` |
+| `sound-m` | The m in "moon", held: mmm | Between `reveal` and `letter-m` |
