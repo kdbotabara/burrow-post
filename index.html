@@ -30,6 +30,7 @@
 /* Values used outside Guise. Inside it, Guise's own replace them. */
 :root {
   --g-page: #e9efdc; --g-page-ink: #33402c; --g-body: system-ui, sans-serif;
+  --g-panel-bg: #fffdf4; --g-panel-border: 1px solid #c3cfae; --g-panel-shadow: none; --g-panel-radius: 16px; --g-panel-ink: #33402c;
   --g-main-bg: #f6d98a; --g-main-border: 2px solid #b98a2e; --g-main-shadow: none; --g-main-radius: 24px; --g-main-ink: #33402c;
   --g-art-sky: #bfe0ea; --g-art-far: #8fbf7a; --g-art-near: #5f9450; --g-art-light: #fff3c4;
   --g-art-card: #fffaf0; --g-art-ink: #3b2f2a; --g-art-pop: #f2b33d; --g-art-pop2: #e07a5f;
@@ -40,23 +41,26 @@ html, body, body * { touch-action: none; user-select: none; -webkit-user-select:
 body { background: var(--g-page); color: var(--g-page-ink); font: 18px/1.3 var(--g-body); }
 .guise { color-scheme: normal; background: transparent; }
 .guise body { background: transparent; }
+.g-panel { background: var(--g-panel-bg); border: var(--g-panel-border); box-shadow: var(--g-panel-shadow); border-radius: var(--g-panel-radius); color: var(--g-panel-ink); }
 .g-main { background: var(--g-main-bg); border: var(--g-main-border); box-shadow: var(--g-main-shadow); border-radius: var(--g-main-radius); color: var(--g-main-ink); }
 
 #scene { position: relative; height: 100%; overflow: hidden; border-radius: 12px; background: var(--m-ground); contain: strict; }
 #scene > *, #world > * { position: absolute; }
-#hills, #world, #flowers, #trail { left: 0; top: 0; width: 100%; height: 100%; }
+#hills, #world, #flowers, #trail, #village { left: 0; top: 0; width: 100%; height: 100%; }
 svg { display: block; overflow: visible; }
-#hills, #trail, #flowers, .who, #spark, #parcel, #ring { pointer-events: none; }
+#hills, #trail, #flowers, .who, #spark, #parcel, #ring, #village { pointer-events: none; }
 .who, #spark, #parcel { left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; }
 #ring { left: -16px; top: -16px; width: 32px; height: 32px; border: 3px solid var(--g-art-light); border-radius: 50%; visibility: hidden; }
 .trailing { cursor: none; }
 button { appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; }
 button:focus { outline: none; }
 button:focus-visible { outline: 4px solid var(--g-art-pop); }
-#home { left: 50%; top: 50%; width: 660px; height: 660px; margin: -340px 0 0 -330px; }
-#home.pressed #home-bunny { transform: translateY(6px); }
 #again { left: calc(50% + 170px); top: 34%; width: 136px; height: 136px; }
 #again.pressed { transform: translateY(3px); filter: brightness(.88); }
+#doors { left: 50%; top: 50%; width: 288px; height: 288px; margin: -170px 0 0 -144px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#doors button { display: grid; place-items: center; border-radius: 14px; }
+#doors button.pressed { transform: translateY(3px) scale(.95); }
+#village .pressed { transform: translateY(4px); }
 [hidden] { display: none !important; }
 
 /* Everyone is drawn standing on the point 0,0 */
@@ -68,6 +72,7 @@ button:focus-visible { outline: 4px solid var(--g-art-pop); }
 .ears .r { transform: rotate(30deg); transform-origin: 9px -78px; }
 .perky .ears .l { transform: rotate(-5deg); }
 .perky .ears .r { transform: rotate(5deg); }
+.arms { visibility: hidden; } .holding .arms { visibility: visible; }
 .sniff .head { transform: translate(0, 16px) rotate(14deg); }
 </style>
 </head>
@@ -97,13 +102,28 @@ button:focus-visible { outline: 4px solid var(--g-art-pop); }
     <circle class="ink" cx="32" cy="-56" r="6"/><path class="line" d="M-20 -84 H20" stroke-width="7"/>
     <rect class="fur line" x="-36" y="-186" width="72" height="42" rx="5"/><path class="none line" d="M-34 -184 L0 -160 L34 -184"/>
   </g>
+  <g id="mole-stand">
+    <ellipse class="soil line" cx="0" cy="-2" rx="50" ry="14"/><path class="mole line" d="M-34 -4 V-52 H34 V-4 Z"/><use href="#mole-face"/>
+    <path class="none line" style="stroke-width:17" d="M-31 -28 L-44 -12 M31 -28 L44 -12"/><path class="none" stroke="var(--m-mole)" stroke-width="11" stroke-linecap="round" d="M-31 -28 L-44 -12 M31 -28 L44 -12"/>
+  </g>
+  <g id="mole-walk">
+    <ellipse class="mole line" cx="-14" cy="-5" rx="14" ry="7"/><ellipse class="mole line" cx="14" cy="-5" rx="14" ry="7"/>
+    <path class="mole line" d="M-34 -10 V-52 H34 V-10 Q0 -2 -34 -10 Z"/><use href="#mole-face"/>
+    <path class="none line" d="M46 -30 V-38 H64 V-30"/><rect class="pop2 line" x="34" y="-30" width="42" height="29" rx="5"/><path class="none line" d="M43 -30 V-1 M67 -30 V-1"/>
+  </g>
+  <g id="cottage">
+    <path class="fur line" d="M-52 0 V-64 H52 V0 Z"/><path class="soil line" d="M-68 -58 Q-34 -122 0 -124 Q34 -122 68 -58 Q0 -72 -68 -58 Z"/>
+    <circle class="pop line" cx="0" cy="-88" r="10"/>
+    <rect class="pop line" x="-45" y="-46" width="20" height="20" rx="3"/><path class="none line" d="M-35 -46 V-26"/><rect class="pop line" x="25" y="-46" width="20" height="20" rx="3"/><path class="none line" d="M35 -46 V-26"/>
+  </g>
 </defs></svg>
 
 <main id="scene">
   <svg id="hills" aria-hidden="true"></svg>
-  <div id="world" hidden>
+  <div id="world">
     <svg id="trail" aria-hidden="true"></svg>
     <canvas id="flowers"></canvas>
+    <svg id="village" aria-hidden="true"></svg>
     <svg id="spark" aria-hidden="true"><path fill="var(--g-art-light)" stroke="var(--g-art-ink)" stroke-width="2" stroke-linejoin="round" d="M0 -26 L7 -7 L26 0 L7 7 L0 26 L-7 7 L-26 0 L-7 -7 Z"/></svg>
     <svg id="friend" class="who" aria-hidden="true">
       <ellipse class="soil line" cx="0" cy="-2" rx="58" ry="17"/>
@@ -113,6 +133,7 @@ button:focus-visible { outline: 4px solid var(--g-art-pop); }
     </svg>
     <svg id="bunny" class="who" aria-hidden="true">
       <use href="#bunny-body"/>
+      <g class="arms"><path class="none line" style="stroke-width:13" d="M-21 -36 L-36 -80 L-24 -134 M21 -36 L36 -80 L24 -134"/><path class="none" stroke="var(--g-art-card)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-21 -36 L-36 -80 L-24 -134 M21 -36 L36 -80 L24 -134"/></g>
       <g class="head">
         <g class="ears"><ellipse class="fur line l" cx="-10" cy="-102" rx="8" ry="25"/><ellipse class="fur line r" cx="10" cy="-102" rx="8" ry="25"/></g>
         <ellipse class="fur line" cx="0" cy="-64" rx="25" ry="21"/>
@@ -120,22 +141,10 @@ button:focus-visible { outline: 4px solid var(--g-art-pop); }
         <path class="pop2" d="M-5 -60 H5 L0 -54 Z"/>
       </g>
     </svg>
+    <svg id="mover" class="who" aria-hidden="true"></svg>
     <svg id="parcel" aria-hidden="true"><use href="#gift"/></svg>
   </div>
-  <button id="home" aria-label="Start the delivery">
-    <svg width="660" height="660" viewBox="-330 -500 660 660" aria-hidden="true">
-      <g transform="translate(-95 40) scale(1.25)"><use href="#burrow"/></g>
-      <g id="home-bunny"><g class="perky" transform="translate(165 95) scale(1.9)">
-        <use href="#bunny-body"/>
-        <g class="ears"><ellipse class="fur line l" cx="-10" cy="-102" rx="8" ry="25"/><ellipse class="fur line r" cx="10" cy="-102" rx="8" ry="25"/></g>
-        <ellipse class="fur line" cx="0" cy="-64" rx="25" ry="21"/><circle class="ink" cx="-9" cy="-67" r="3.6"/><circle class="ink" cx="9" cy="-67" r="3.6"/>
-        <path class="pop2" d="M-5 -60 H5 L0 -54 Z"/>
-        <g transform="translate(0 -128)"><use href="#gift"/></g>
-        <path class="none line" style="stroke-width:13" d="M-21 -36 L-34 -80 L-25 -134 M21 -36 L34 -80 L25 -134"/>
-        <path class="none" stroke="var(--g-art-card)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-21 -36 L-34 -80 L-25 -134 M21 -36 L34 -80 L25 -134"/>
-      </g></g>
-    </svg>
-  </button>
+  <div id="doors" class="g-panel" hidden></div>
   <button id="again" class="g-main" aria-label="Back to the burrow" hidden>
     <svg width="130" height="130" viewBox="-190 -270 380 320" aria-hidden="true"><use href="#burrow"/></svg>
   </button>
@@ -155,13 +164,43 @@ const DELIVERIES = [
   { id: 'mole-1', friend: 'mole', letter: 'I', ask: 'ask-mole-1', thanks: 'thanks-mole' }
 ];
 
-// Every spoken line, by ID, so recordings can replace them later.
+// Who lives in the meadow. The art is drawn above, under these names.
+const FRIENDS = {
+  mole: { face: 'mole-face', stand: 'mole-stand', walk: 'mole-walk', house: 'cottage' }
+};
+
+// The village: one screen, 740 by 740 around the middle, the same whichever way the Surface is held.
+// Eight places to live. The first few free ones are offered, so the lower part fills up last.
+const VILLAGE = {
+  size: 740, offered: 4,
+  burrow: [0, 70], start: [0, 92], bunny: [98, 112], waiting: [-104, 118],
+  spots: [[-250, 95], [226, 95], [-245, -150], [220, -150], [0, -180], [-235, 325], [220, 325], [0, 338]]
+};
+
+// Front doors: each has its own window shape too, so they differ without color.
+const DOORS = [
+  { color: [214, 84, 74], window: '<circle cx="0" cy="-32" r="6"/>' },
+  { color: [240, 183, 58], window: '<path d="M0 -40 L7 -30 L0 -22 L-7 -30 Z"/>' },
+  { color: [74, 143, 199], window: '<path d="M-6 -38 H6 V-26 H-6 Z"/>' },
+  { color: [142, 104, 188], window: '<path d="M0 -25 C-14 -34 -5 -43 0 -36 C5 -43 14 -34 0 -25 Z"/>' }
+];
+
+// Every line, by ID, so recordings can replace them later. Until then the friends hum a little tune:
+// each note is [pitch at the start, pitch at the end, length in ms]. Only letter names are spoken by the device.
 // Letter sounds are left out on purpose: built-in voices say them badly, so they wait for a recording.
 const LINES = {
-  'ask-mole-1': 'This is for Mole! Can you make me a trail?',
-  'thanks-mole': 'My first parcel! Thank you!',
-  'reveal': 'Look! Your flowers made a letter.',
-  'i-name': 'I'
+  'ask-mole-1':  { text: 'This is for Mole! Can you make me a trail?', tune: [[620, 760, 110], [760, 700, 90], [700, 980, 190]] },
+  'thanks-mole': { text: 'My first parcel! Thank you!', tune: [[300, 380, 120], [380, 340, 90], [340, 480, 130], [480, 430, 200]] },
+  'reveal':      { text: 'Look! Your flowers made a letter.', tune: [[700, 940, 140], [940, 1180, 220]] },
+  'move-mole':   { text: 'Can I live near you?', tune: [[290, 330, 130], [330, 300, 110], [300, 430, 240]] },
+  'spot':        { text: 'Here!', tune: [[340, 460, 130]] },
+  'door':        { text: 'I love that color!', tune: [[360, 440, 100], [440, 560, 170]] },
+  'path':        { text: 'Can you draw the path to my door?', tune: [[640, 720, 110], [720, 680, 90], [680, 900, 180]] },
+  'welcome':     { text: 'I am home! Thank you!', tune: [[320, 420, 110], [420, 380, 90], [380, 520, 110], [520, 640, 240]] },
+  'hello':       { text: 'Hello!', tune: [[640, 820, 90], [820, 760, 110]] },
+  'knock':       { text: 'Knock, knock.', tune: [[210, 170, 60], [210, 170, 60]] },
+  'grow':        { text: '', tune: [[520, 780, 80]] },
+  'i-name':      { text: 'I', speak: true }
 };
 
 // Set from her pen test. Lengths are in world units: 100 is about 2 cm on the Surface.
@@ -176,11 +215,12 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
 
 (() => {
   const $ = (id) => document.getElementById(id);
+  const SVG = 'http://www.w3.org/2000/svg';
   const scene = $('scene'), world = $('world'), canvas = $('flowers'), ctx = canvas.getContext('2d');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   // ======================= SAVING =======================
-  const blank = () => ({ v: SAVE_VERSION, path: TUNE.pathStart, easy: 0, drawn: {}, trail: null });
+  const blank = () => ({ v: SAVE_VERSION, path: TUNE.pathStart, easy: 0, drawn: {}, trail: null, count: 0, village: {}, moving: null });
   function load() {
     const s = blank();
     try {
@@ -192,9 +232,20 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
       const t = o.trail;
       if (t && DELIVERIES.some((d) => d.id === t.id) && [t.stroke, t.progress, t.planted, t.strays].every(Number.isFinite) && Array.isArray(t.flowers)
         && t.flowers.length && t.flowers.every((f) => Array.isArray(f) && f.length === 4 && f.every(Number.isFinite) && KINDS[f[2]])) s.trail = t;
+      if (Number.isInteger(o.count) && o.count >= 0) s.count = o.count;
+      const home = (h) => h && VILLAGE.spots[h.spot] && DOORS[h.door] && goodInk(h.path);
+      if (o.village && typeof o.village === 'object') for (const k in o.village) if (FRIENDS[k] && home(o.village[k])) s.village[k] = o.village[k];
+      const m = o.moving;
+      if (m && FRIENDS[m.friend] && !s.village[m.friend]) {
+        s.moving = { friend: m.friend, spot: VILLAGE.spots[m.spot] ? m.spot : null, door: DOORS[m.door] ? m.door : null, path: goodInk(m.path) ? m.path : [] };
+        if (s.moving.spot === null) s.moving.door = null;
+        if (s.moving.door === null) s.moving.path = [];
+      }
     } catch (_) {}
     return s;
   }
+  // Drawn paths: a list of pen strokes, each a flat list of x, y, pressure out of 100.
+  const goodInk = (p) => Array.isArray(p) && p.every((l) => Array.isArray(l) && l.length >= 3 && l.length % 3 === 0 && l.every(Number.isFinite));
   function store() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) {} }
 
   // ======================= FRAMES: only while something moves, 30 a second at most =======================
@@ -223,22 +274,40 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   const play = (ms, draw) => new Promise((done) => { moving.add({ from: performance.now(), ms, draw, done }); askFrame(); });
   const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
-  // ======================= VOICE: only voices on the device, so nothing goes online =======================
+  // ======================= SOUND: soft hums made here, and letter names from a voice on the device =======================
   const synth = window.speechSynthesis;
   if (synth) synth.getVoices();
-  function say(...ids) {
-    if (!synth) return;
+  let audio = null, quietTimer = 0;
+  function hum(tune) {                                      // returns how long it lasts, in ms
+    let long = 0; for (const n of tune) long += n[2] + 35;
     try {
-      synth.cancel();
-      const mine = synth.getVoices().filter((v) => v.localService && /^en/i.test(v.lang));
-      const voice = mine.find((v) => /^en.US/i.test(v.lang)) || mine[0];
-      if (!voice) return;
-      for (const id of ids) {
-        const u = new SpeechSynthesisUtterance(LINES[id]);
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state !== 'running') audio.resume();
+      let at = audio.currentTime + 0.03;
+      for (const [from, to, ms] of tune) {
+        const o = audio.createOscillator(), g = audio.createGain(), end = at + ms / 1000;
+        o.type = 'triangle'; o.frequency.setValueAtTime(from, at); o.frequency.exponentialRampToValueAtTime(to, end);
+        g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.09, at + 0.025); g.gain.exponentialRampToValueAtTime(0.0001, end + 0.03);
+        o.connect(g).connect(audio.destination); o.start(at); o.stop(end + 0.04); at = end + 0.035;
+      }
+      clearTimeout(quietTimer); quietTimer = setTimeout(() => audio.suspend(), long + 600);   // sound off when nobody is talking
+    } catch (_) {}
+    return long;
+  }
+  async function say(...ids) {
+    for (const id of ids) {
+      const l = LINES[id];
+      if (l.tune) { await pause(hum(l.tune) + 120); continue; }
+      try {
+        synth.cancel();
+        const mine = synth.getVoices().filter((v) => v.localService && /^en/i.test(v.lang));   // never an online voice
+        const voice = mine.find((v) => /^en.US/i.test(v.lang)) || mine[0];
+        if (!voice || document.hidden) continue;
+        const u = new SpeechSynthesisUtterance(l.text);
         u.voice = voice; u.lang = voice.lang; u.rate = 0.88; u.pitch = 1.1; u.volume = 0.8;
         synth.speak(u);
-      }
-    } catch (_) {}
+      } catch (_) {}
+    }
   }
 
   // ======================= COLORS =======================
@@ -259,7 +328,9 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
       hill: mix(ground, a.sky, 0.4), hill2: mix(ground, a.sky, 0.7), sky: dim ? a.sky : mix(a.sky, a.light, 0.12), mole: mix(a.card, a.ink, dim ? 0.25 : 0.5), soil: mix(a.ink, a.pop, dim ? 0.1 : 0.4),
       petal: dim ? a.light : a.card, pop: a.pop, pop2: a.pop2, light: a.light, ink: dim ? a.near : a.ink };
     if (dim) C.soil = mix(a.near, a.far, 0.9);
-    for (const k in C) C[k] = css3(C[k]);
+    const redOnly = dim && a.light[0] > 2 * a.light[2];     // Night Watch: four strengths of one dim color
+    C.doors = DOORS.map((d, i) => css3(redOnly ? mix(a.near, a.light, 0.25 + i * 0.22) : mix(d.color, dim ? a.near : a.card, dim ? 0.25 : 0.08)));
+    for (const k in C) if (k !== 'doors') C[k] = css3(C[k]);
     for (const k of ['ground', 'mole', 'soil']) scene.style.setProperty('--m-' + k, C[k]);
   }
 
@@ -301,17 +372,16 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   function layout() {
     const b = scene.getBoundingClientRect(); if (!b.width || !b.height) return;
     W = b.width; H = b.height; dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-    scale = Math.min(1.1, W / 700, H / 725);
-    ox = W / 2; oy = H > W ? H * 0.47 : H / 2 + 30 * scale;
+    ox = W / 2;
+    if (trail) { scale = Math.min(1.1, W / 700, H / 725); oy = H > W ? H * 0.47 : H / 2 + 30 * scale; }
+    else { scale = Math.min(1.1, W / VILLAGE.size, H / VILLAGE.size); oy = H / 2; }
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    const small = Math.min(1, W / 700, H / 700);
-    $('home').style.transform = small < 1 ? `scale(${small})` : '';
     paint();
   }
   function paint() {
     if (!W) return;
     makeSprites();
-    const top = H > W ? H * 0.17 : H * 0.15, x = (k) => (W * k).toFixed(0), y = (k) => (top * k).toFixed(0);
+    const top = H > W ? H * 0.17 : H * (trail ? 0.15 : 0.09), x = (k) => (W * k).toFixed(0), y = (k) => (top * k).toFixed(0);
     $('hills').innerHTML = `<rect width="${W}" height="${top + 4}" fill="${C.sky}"/>` +
       `<path fill="${C.hill2}" d="M0 ${y(.75)} Q${x(.2)} ${y(.1)} ${x(.45)} ${y(.7)} T${W} ${y(.45)} V${top + 5} H0 Z"/>` +
       `<path fill="${C.hill}" d="M0 ${y(.95)} Q${x(.3)} ${y(.75)} ${x(.55)} ${y(.9)} T${W} ${y(.7)} V${top + 5} H0 Z"/>` +
@@ -319,6 +389,12 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     paintTrail(top);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (trail) for (const f of trail.flowers) stamp(f, 1);
+    else {
+      for (const k in save.village) drawInk(save.village[k].path);
+      if (save.moving) drawInk(save.moving.path);
+      for (const f of daisies) stamp(f, 1);
+    }
+    paintVillage();
     placeAll();
   }
   function paintTrail(top) {
@@ -337,7 +413,7 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   }
 
   // ======================= WHO STANDS WHERE =======================
-  const spots = { bunny: [0, 0], friend: [0, 0], parcel: [0, 0], spark: [0, 0] };
+  const spots = { bunny: [0, 0], friend: [0, 0], parcel: [0, 0], spark: [0, 0], mover: [0, 0] };
   function place(id, x, y, extra = '') {
     spots[id] = [x, y, extra];
     $(id).style.transform = `translate(${(ox + x * scale).toFixed(1)}px,${(oy + y * scale).toFixed(1)}px) scale(${scale.toFixed(3)}) ${extra}`;
@@ -345,8 +421,10 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   function placeAll() { for (const id in spots) place(id, ...spots[id]); }
   const show = (id, on) => { $(id).style.visibility = on ? 'visible' : 'hidden'; };
   const carry = (x, y) => place('parcel', x + 2, y - 6, 'translate(-36px,-16px) scale(.62)');
-  const setBunny = (x, y) => { place('bunny', x, y); if (trail && !trail.given) carry(x, y); };
+  const setBunny = (x, y) => { place('bunny', x, y, trail ? '' : BIG); if (trail && !trail.given) carry(x, y); };
   const mood = (name, on) => $('bunny').classList.toggle(name, on);
+
+  const BIG = 'scale(.95)';
 
   // The rising view at the end: 0 is on the ground, 1 is up high.
   let rise = 0;
@@ -359,9 +437,9 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   }
 
   // ======================= THE TRAIL =======================
-  let save = load(), trail = null, stage = 'home';
+  let save = load(), trail = null, stage = 'village', stroke = null;
   const measureLine = (d) => {                              // turn a letter stroke into points 4 units apart
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d);
+    const p = document.createElementNS(SVG, 'path'); p.setAttribute('d', d);
     const k = TUNE.letterSize / 100, long = p.getTotalLength(), n = Math.max(1, Math.round(long * k / 4)), pts = [];
     for (let i = 0; i <= n; i++) { const q = p.getPointAtLength(long * i / n); pts.push([(q.x - 50) * k, (q.y - 50) * k - 30]); }
     return { pts, step: long * k / n, length: long * k, d: 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') };
@@ -382,11 +460,11 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   function openTrail(job, old) {
     makeTrail(job, old);
     stage = 'trail'; scene.classList.add('trailing');
-    world.hidden = false; world.style.opacity = 1; $('home').hidden = true; $('again').hidden = true;
-    rise = 0;
+    world.style.opacity = 1; $('again').hidden = true; $('doors').hidden = true;
+    rise = 0; layout();
     const first = trail.lines[0].pts[0], lastLine = trail.lines[trail.lines.length - 1].pts, last = lastLine[lastLine.length - 1];
-    mood('perky', false); mood('sniff', false); look(null);
-    show('parcel', true); show('spark', false);
+    mood('perky', false); mood('sniff', false); mood('holding', false); look(null);
+    show('parcel', true); show('friend', true); show('mover', false); show('spark', false);
     place('friend', last[0], last[1] + 114);
     const f = trail.flowers[trail.bunnyAt]; setBunny(f ? f[0] : first[0], f ? f[1] : first[1] - 10);
     paint();
@@ -437,6 +515,8 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     if (trail.strays >= 3) { save.path = Math.min(TUNE.pathMax, save.path * 1.12); save.easy = 0; }
     else if (trail.strays === 0 && ++save.easy >= 2) { save.path = Math.max(TUNE.pathMin, save.path * 0.94); save.easy = 0; }
     save.drawn[trail.job.letter] = (Number(save.drawn[trail.job.letter]) || 0) + 1;
+    save.count++;
+    if (!save.village[trail.job.friend]) save.moving = { friend: trail.job.friend, spot: null, door: null, path: [] };
     keepTrail(); look(null); mood('perky', true); hopAlong();
   }
 
@@ -488,31 +568,197 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     stage = 'revealed'; scene.classList.remove('trailing'); $('ring').style.visibility = 'hidden'; $('again').hidden = false;
   }
 
-  // ======================= MOVING BETWEEN PLACES =======================
-  async function start() {
-    if (stage !== 'home') return;
+  // ======================= THE VILLAGE =======================
+  const nextJob = () => DELIVERIES[save.count % DELIVERIES.length];
+  const freeSpots = () => { const taken = Object.values(save.village).map((h) => h.spot); return VILLAGE.spots.map((_, i) => i).filter((i) => !taken.includes(i)).slice(0, VILLAGE.offered); };
+  let daisies = [];                                         // flowers that pop up where she taps the grass
+
+  const doorArt = (i, big) => `<g transform="scale(${big})"><path class="line" fill="${C.doors[i]}" d="M-15 0 V-34 A15 15 0 0 1 15 -34 V0 Z"/><g class="fur" stroke="var(--g-art-ink)" stroke-width="1.5">${DOORS[i].window}</g><circle class="ink" cx="9" cy="-14" r="2.5"/></g>`;
+  const houseArt = (f, h) => `<use href="#${FRIENDS[f].house}"/>` + (h.door === null ? '<path class="fur line" stroke-dasharray="5 6" d="M-15 0 V-34 A15 15 0 0 1 15 -34 V0 Z"/>' : doorArt(h.door, 1));
+  const mailboxArt = (f, up) => `<path class="none line" style="stroke-width:7" d="M0 0 V-30"/>` +
+    `<path class="pop line" d="M-25 -28 V-56 A25 25 0 0 1 25 -56 V-28 Z"/><circle class="fur line" cx="0" cy="-53" r="17"/><use href="#${FRIENDS[f].face}" transform="translate(0 -33) scale(.38)"/>` +
+    (up ? '<path class="line" d="M25 -46 V-96"/><path class="pop2 line" d="M25 -96 L50 -86 L25 -75 Z"/>' : '<path class="line" d="M25 -46 H-2"/>');
+  const item = (id, x, y, art, size = 1) => ({ y, svg: `<g transform="translate(${x} ${y}) scale(${size})"><g data-id="${id}">${art}</g></g>` });
+
+  function paintVillage() {
+    if (trail) { $('village').innerHTML = ''; return; }
+    const list = [item('burrow', ...VILLAGE.burrow, '<use href="#burrow"/>', 0.56)], m = save.moving, job = nextJob();
+    let under = '';
+    for (const f in save.village) {
+      const h = save.village[f], [x, y] = VILLAGE.spots[h.spot], up = !m && job.friend === f;
+      list.push(item('house-' + f, x, y, houseArt(f, h)), item('mail-' + f, x + 88, y + 8, mailboxArt(f, up)), item('friend-' + f, x - 74, y + 12, `<use href="#${FRIENDS[f].stand}"/>`, 0.72));
+    }
+    if (m) {
+      if (m.spot !== null) list.push(item('new-house', ...VILLAGE.spots[m.spot], houseArt(m.friend, m)));
+      if (!m.path.length && m.door === null && stage !== 'moving') for (const i of freeSpots()) if (i !== m.spot) {
+        const [x, y] = VILLAGE.spots[i];
+        list.push(item('spot-' + i, x, y, `<ellipse cx="0" cy="0" rx="78" ry="24" fill="${C.path}"/><path class="none" stroke="${C.letter}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 11" d="M-52 0 V-64 L-68 -58 Q-34 -122 0 -124 Q34 -122 68 -58 L52 -64 V0 Z"/>`));
+      }
+      if (m.door !== null) {                                // stepping stones hint at the way to the new door
+        const [sx, sy] = VILLAGE.start, [x, y] = doorstep();
+        for (let i = 1; i < 8; i++) under += `<circle cx="${sx + (x - sx) * i / 8}" cy="${sy + (y - sy) * i / 8}" r="6" fill="${C.path}"/>`;
+      }
+    }
+    list.sort((a, b) => a.y - b.y);
+    $('village').innerHTML = `<g transform="translate(${ox} ${oy}) scale(${scale})">${under}${list.map((i) => i.svg).join('')}</g>`;
+  }
+  const part = (id) => $('village').querySelector(`[data-id="${id}"]`);
+  const bounce = (id) => play(320, (t) => { const g = part(id); if (g) g.setAttribute('transform', t === 1 ? '' : `translate(0 ${(-12 * Math.sin(t * Math.PI)).toFixed(1)})`); });
+  const grow = (id) => play(260, (t) => { const g = part(id); if (g) g.setAttribute('transform', t === 1 ? '' : `scale(${(0.3 + 0.7 * t + 0.15 * Math.sin(t * Math.PI)).toFixed(3)})`); });
+
+  // Shows the village as it stands: at rest, or part way through someone moving in.
+  function openVillage() {
+    trail = null; rise = 0; daisies = [];
+    world.style.opacity = 1; $('hills').style.opacity = 1; $('again').hidden = true;
+    show('friend', false); show('spark', false); mood('sniff', false); mood('perky', true);
+    const m = save.moving, job = nextJob(), holds = !m && !save.village[job.friend];
+    mood('holding', holds); show('parcel', holds);
+    stage = !m ? 'village' : m.spot === null ? 'pick-spot' : m.door === null ? 'pick-door' : 'draw-path';
+    show('mover', !!m);
+    if (m) $('mover').innerHTML = `<use href="#${FRIENDS[m.friend].walk}"/>`;
+    layout();
+    const at = aside(); place('bunny', ...at.bunny, BIG); place('mover', ...at.friend, BIG);
+    if (holds) holdUp(0);
+    showDoors(); showInkSpark(false);
+  }
+  // While she draws, nobody stands between the burrow and the new door.
+  const aside = () => {
+    if (stage !== 'draw-path') return { bunny: VILLAGE.bunny, friend: VILLAGE.waiting };
+    const side = VILLAGE.spots[save.moving.spot][0] > 0 ? -1 : 1;
+    return { bunny: [98 * side, 112], friend: [70 * side, 190] };
+  };
+  const holdUp = (jump) => { const [x, y] = VILLAGE.bunny; place('bunny', x, y - jump, BIG); place('parcel', x, y - 121 - jump, BIG); };
+
+  async function toVillage() {
+    if (stage !== 'revealed') return;
+    stage = 'moving'; $('again').hidden = true;
+    await play(260, (t) => { world.style.opacity = 1 - t; $('hills').style.opacity = t; });
+    openVillage();
+    const next = stage, m = save.moving; stage = 'moving'; if (m) paintVillage();
+    if (m) place('mover', -430, 150, BIG);
+    await play(260, (t) => { world.style.opacity = t; });
+    if (m) {                                                // the friend arrives with a suitcase
+      await hopTo('mover', [[-340, 146], [-262, 140], [-184, 130], VILLAGE.waiting]);
+      say('move-' + m.friend); stage = next; paintVillage();
+      for (const i of freeSpots()) grow('spot-' + i);
+    } else stage = next;
+  }
+  async function hopTo(who, points) {
+    for (const p of points) {
+      const [ax, ay] = spots[who];
+      await play(230, (t) => place(who, ax + (p[0] - ax) * t, ay + (p[1] - ay) * t - 22 * Math.sin(t * Math.PI), BIG));
+    }
+  }
+
+  async function beginDelivery() {
+    if (stage !== 'village') return;
     stage = 'moving';
-    const job = DELIVERIES[0];
+    const job = nextJob(), holds = !save.village[job.friend];
     say(job.ask);
-    await play(260, (t) => { $('home-bunny').setAttribute('transform', `translate(0 ${(-18 * Math.sin(t * Math.PI)).toFixed(1)})`); });
-    await pause(1100);
-    await play(260, (t) => { $('home').style.opacity = 1 - t; });
+    await play(300, (t) => { const j = 20 * Math.sin(t * Math.PI); if (holds) holdUp(j); else place('bunny', VILLAGE.bunny[0], VILLAGE.bunny[1] - j, BIG); });
+    await pause(450);
+    await play(260, (t) => { world.style.opacity = 1 - t; });
     openTrail(job, null);
     world.style.opacity = 0;
     await play(260, (t) => { world.style.opacity = t; });
-    // Mole waves hello once.
+    // The friend waves hello once.
     await play(900, (t) => { $('friend-arm').style.transform = t === 1 ? '' : `rotate(${(Math.sin(t * Math.PI * 4) * 24).toFixed(0)}deg)`; });
   }
-  async function goHome() {
-    if (stage !== 'revealed') return;
-    stage = 'moving'; $('again').hidden = true;
-    if (synth) synth.cancel();
-    await play(260, (t) => { world.style.opacity = 1 - t; $('hills').style.opacity = t; });
-    trail = null; world.hidden = true; showRise(0);
-    $('home').hidden = false;
-    await play(260, (t) => { $('home').style.opacity = t; });
-    stage = 'home';
+
+  // ----- Moving in: a place, a door, then the path -----
+  const doorstep = () => { const [x, y] = VILLAGE.spots[save.moving.spot]; return [x, y + 14]; };
+  function pickSpot(i) {
+    save.moving.spot = i; store(); stage = 'pick-door'; say('spot');
+    paintVillage(); grow('new-house'); showDoors();
   }
+  function showDoors() {
+    const box = $('doors'); box.hidden = stage !== 'pick-door';
+    if (box.hidden) return;
+    box.innerHTML = DOORS.map((_, i) => `<button aria-label="Door ${i + 1}"><svg width="112" height="116" viewBox="-28 -55 56 58">${doorArt(i, 1)}</svg></button>`).join('');
+    [...box.children].forEach((b, i) => tap(b, () => pickDoor(i)));
+  }
+  function pickDoor(i) {
+    if (stage !== 'pick-door') return;
+    save.moving.door = i; store(); stage = 'draw-path'; $('doors').hidden = true;
+    say('door', 'path'); paintVillage(); bounce('new-house'); showInkSpark(true);
+    const at = aside(); hopTo('bunny', [at.bunny]); hopTo('mover', [at.friend]);
+  }
+
+  // Her own line, wobbles and all, becomes the path.
+  const inkEnd = () => { const p = save.moving.path, l = p[p.length - 1]; return l ? [l[l.length - 3], l[l.length - 2]] : VILLAGE.start; };
+  function showInkSpark(pulse) {
+    scene.classList.toggle('trailing', stage === 'draw-path');
+    if (stage !== 'draw-path') { show('spark', false); return; }
+    const [x, y] = inkEnd(); place('spark', x, y); show('spark', true);
+    if (pulse) play(700, (t) => { if (!stroke) place('spark', x, y, `scale(${(1 + 0.45 * Math.sin(t * Math.PI * 2) ** 2).toFixed(3)})`); });
+  }
+  function drawInk(strokes, only) {                         // `only`: just the newest piece of the last stroke
+    ctx.save(); ctx.setTransform(scale * dpr, 0, 0, scale * dpr, ox * dpr, oy * dpr);
+    ctx.strokeStyle = C.path; ctx.lineCap = ctx.lineJoin = 'round';
+    for (const l of only !== undefined ? strokes.slice(-1) : strokes) for (let i = Math.max(3, only || 3); i < l.length; i += 3) {
+      ctx.lineWidth = 12 + 0.2 * l[i + 2];
+      ctx.beginPath(); ctx.moveTo(l[i - 3], l[i - 2]); ctx.lineTo(l[i], l[i + 1]); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function inkStart(x, y) {
+    const [ex, ey] = inkEnd();
+    if (Math.hypot(x - ex, y - ey) > 110) { showInkSpark(true); return false; }
+    save.moving.path.push([Math.round(ex), Math.round(ey), 40]);                 // joins on where she left off
+    show('spark', false);
+    return true;
+  }
+  function inkMove(x, y, p) {
+    const l = save.moving.path[save.moving.path.length - 1], n = l.length;
+    if (Math.hypot(x - l[n - 3], y - l[n - 2]) < 5) return;
+    l.push(Math.round(x), Math.round(y), Math.round(clamp(p, 0, 1) * 100));
+    soonInk(n);
+    const [dx, dy] = doorstep();
+    if (Math.hypot(x - dx, y - dy) < 44) moveIn();
+  }
+  let inkFrom = null;
+  const soonInk = (n) => { if (inkFrom === null) inkFrom = n; soon('ink', () => { const m = save.moving; if (m && inkFrom !== null) drawInk(m.path, inkFrom); inkFrom = null; }); };
+
+  async function moveIn() {
+    const m = save.moving, [dx, dy] = doorstep(), last = m.path[m.path.length - 1];
+    last.push(dx, dy, last[last.length - 1]);
+    stroke = null; stage = 'moving'; inkFrom = null; scene.classList.remove('trailing'); showRing(null);
+    save.village[m.friend] = { spot: m.spot, door: m.door, path: m.path }; save.moving = null; store();   // safe before the show starts
+    drawInk(m.path);
+    // The friend walks along her line. A long, loopy path still takes only a few seconds.
+    const pts = []; for (const l of m.path) for (let i = 0; i < l.length; i += 3) pts.push([l[i], l[i + 1]]);
+    let long = 0; for (let i = 1; i < pts.length; i++) long += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    const gap = Math.max(48, long / 14), stops = [pts[0]]; let run = 0;
+    for (let i = 1; i < pts.length; i++) { run += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (run >= gap) { run = 0; stops.push(pts[i]); } }
+    stops.push([dx, dy]);
+    await hopTo('mover', stops);
+    await pause(200);
+    show('mover', false); paintVillage();
+    const id = m.friend; say('welcome'); hopTo('bunny', [VILLAGE.bunny]); grow('friend-' + id); await grow('mail-' + id);
+    await bounce('house-' + id);
+    stage = 'village';
+  }
+
+  // ----- Tapping things -----
+  function targetAt(x, y) {
+    const list = [], add = (id, p, dx, dy, r) => list.push([id, Math.hypot(x - p[0] - dx, y - p[1] - dy) / r]);
+    if (stage === 'village') {
+      add('bunny', VILLAGE.bunny, 0, -70, 80); add('burrow', VILLAGE.burrow, -20, -50, 90);
+      for (const f in save.village) { const p = VILLAGE.spots[save.village[f].spot]; add('house-' + f, p, 0, -60, 66); add('mail-' + f, p, 92, -44, 62); add('friend-' + f, p, -74, -20, 56); }
+    } else if (stage === 'pick-spot' || stage === 'pick-door') for (const i of freeSpots()) add('spot-' + i, VILLAGE.spots[i], 0, -55, 95);
+    const best = list.filter((t) => t[1] <= 1).sort((a, b) => a[1] - b[1])[0];
+    return best ? best[0] : null;
+  }
+  function tapped(id, x, y) {
+    if (id && id.startsWith('spot-')) { pickSpot(Number(id.slice(5))); return; }
+    if (stage !== 'village') return;
+    const job = nextJob(), f = id && id.split('-')[1];
+    if (id === 'bunny' || ((id === 'mail-' + f || id === 'friend-' + f) && f === job.friend)) { beginDelivery(); return; }
+    if (id === 'burrow') { say('knock'); bounce(id); return; }
+    if (id) { say('hello'); bounce(id); if (id.startsWith('house-')) bounce('friend-' + f); return; }
+    if (y * scale + oy > H * (H > W ? 0.2 : 0.12) && daisies.length < 40) { const d = [Math.round(x), Math.round(y), 0, Math.round(Math.random() * 60) / 10]; daisies.push(d); bloom(d); say('grow'); }
+  }
+
   // Looks pressed at once, and a wobbly tap that slides off still counts.
   function tap(el, act) {
     el.addEventListener('pointerdown', (e) => { el.classList.add('pressed'); try { el.setPointerCapture(e.pointerId); } catch (_) {} });
@@ -520,14 +766,14 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     el.addEventListener('pointercancel', () => el.classList.remove('pressed'));
     el.addEventListener('click', (e) => { if (e.detail === 0) act(); });
   }
-  tap($('home'), start); tap($('again'), goHome);
+  tap($('again'), toVillage);
 
   // ======================= THE PEN =======================
   const TEST = /[?&]test\b/.test(location.search);          // mouse testing: 1, 2, 3 = light, medium, firm
   let testPressure = 0.5;
   if (TEST) addEventListener('keydown', (e) => { const p = { 1: 0.2, 2: 0.48, 3: 0.8 }[e.key]; if (p) testPressure = p; });
   const fingerDraws = false;                                // the grown-ups' corner will change this
-  let stroke = null, pressureWorks = false, hoverAt = null;
+  let pressureWorks = false, hoverAt = null;
 
   const spot = (e) => { const b = scene.getBoundingClientRect(); return [(e.clientX - b.left - ox) / scale, (e.clientY - b.top - oy) / scale]; };
   function pressureOf(e) {
@@ -540,14 +786,15 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     s.p += (raw - s.p) * (1 - Math.exp(-Math.max(0, e.timeStamp - s.time) / TUNE.smoothMs)); s.time = e.timeStamp;
     const d = Math.hypot(x - s.x, y - s.y), n = Math.max(1, Math.ceil(d / 12)), ax = s.x, ay = s.y;
     s.x = x; s.y = y; s.gone += d;
-    if (s.gone < TUNE.graze) return;
+    if (s.gone < TUNE.graze || s.lost) return;
+    if (stage === 'draw-path') { inkMove(x, y, s.p); return; }
     for (let i = 1; i <= n && stroke === s; i++) follow(ax + (x - ax) * i / n, ay + (y - ay) * i / n, s.p);
   }
   function showRing(e) {
     hoverAt = e ? [e.clientX, e.clientY] : null;
     soon('ring', () => {
       const r = $('ring');
-      if (!hoverAt || stage !== 'trail') { r.style.visibility = 'hidden'; return; }
+      if (!hoverAt || !drawing()) { r.style.visibility = 'hidden'; return; }
       const b = scene.getBoundingClientRect();
       r.style.transform = `translate(${hoverAt[0] - b.left}px,${hoverAt[1] - b.top}px)`; r.style.visibility = 'visible';
     });
@@ -555,44 +802,66 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   function lift() {
     if (!stroke) return;
     stroke = null;
+    if (stage === 'draw-path') {
+      const p = save.moving.path; if (p.length && p[p.length - 1].length < 6) p.pop();   // a brush of the pen leaves nothing
+      showInkSpark(true); store();
+    }
     if (stage !== 'trail') return;
     if (trail.on) trail.on = false;
     if (trail.flowers.length) sparkle(true);
     keepTrail();
   }
+  // In the village a finger works too, but once the pen is drawing the path, a resting hand is ignored.
+  let penHere = false, press = null;
+  const drawing = () => stage === 'trail' || stage === 'draw-path';
+  const isHand = (e) => e.pointerType === 'touch' && !fingerDraws && (stage === 'trail' || penHere);
+  function release(e) {
+    if (!press || e.pointerId !== press.id) return;
+    const p = press; press = null;
+    if (p.part) p.part.classList.remove('pressed');
+    if (e.type === 'pointerup' && p.stage === stage) { const [x, y] = spot(e); if (!p.target || targetAt(x, y) === p.target || Math.hypot(x - p.x, y - p.y) < 60) tapped(p.target, p.x, p.y); }
+  }
   scene.addEventListener('pointerdown', (e) => {
-    if (stage !== 'trail') return;
+    if (e.pointerType === 'pen') penHere = true;
+    if (!drawing()) {
+      if (press || e.target.closest('button, #doors') || !['village', 'pick-spot', 'pick-door'].includes(stage)) return;
+      const [x, y] = spot(e), target = targetAt(x, y), g = target && part(target);
+      if (g) g.classList.add('pressed');
+      press = { id: e.pointerId, target, x, y, stage, part: g };
+      return;
+    }
     e.preventDefault();
-    if (e.pointerType === 'touch' && !fingerDraws) return;
+    if (isHand(e)) return;
     if (stroke) { if (e.pointerType === 'pen' && stroke.type !== 'pen') lift(); else return; }
     try { scene.setPointerCapture(e.pointerId); } catch (_) {}
     const [x, y] = spot(e);
     stroke = { id: e.pointerId, type: e.pointerType, x, y, p: pressureOf(e) || 0.48, time: e.timeStamp, gone: 0, offPath: false };
+    if (stage === 'draw-path' && !inkStart(x, y)) stroke.lost = true;
     look([x, y]); showRing(null);
   });
   scene.addEventListener('pointermove', (e) => {
-    if (stage !== 'trail' || (e.pointerType === 'touch' && !fingerDraws)) return;
+    if (!drawing() || isHand(e)) return;
     if (stroke && e.pointerId === stroke.id) {
       const all = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
       for (const c of all.length ? all : [e]) if (stroke) feel(c);
-      if (stage === 'trail') look(spot(e));
+      if (drawing()) look(spot(e));
     } else if (!stroke && e.buttons === 0) { look(spot(e)); showRing(e); }
   });
-  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) scene.addEventListener(t, (e) => { if (stroke && e.pointerId === stroke.id) lift(); });
-  scene.addEventListener('pointerleave', (e) => { if (!stroke && e.pointerType !== 'touch') { showRing(null); if (stage === 'trail') look(null); } });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) scene.addEventListener(t, (e) => { if (stroke && e.pointerId === stroke.id) lift(); release(e); });
+  scene.addEventListener('pointerleave', (e) => { if (!stroke && e.pointerType !== 'touch') { showRing(null); if (drawing()) look(null); } });
 
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { lift(); if (synth) synth.cancel(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { lift(); if (synth) synth.cancel(); if (audio) audio.suspend(); } });
   const stop = (e) => e.preventDefault();
   for (const t of ['contextmenu', 'selectstart', 'dragstart', 'gesturestart']) document.addEventListener(t, stop);
-  for (const t of ['touchstart', 'touchmove']) scene.addEventListener(t, (e) => { if (stage === 'trail') e.preventDefault(); }, { passive: false });
+  for (const t of ['touchstart', 'touchmove']) scene.addEventListener(t, (e) => { if (drawing()) e.preventDefault(); }, { passive: false });
   document.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 
   // ======================= OPENING =======================
-  addEventListener('guise-look', () => { readColors(); paint(); });
+  addEventListener('guise-look', () => { readColors(); paint(); showDoors(); });
   readColors();
   new ResizeObserver(layout).observe(scene);
   layout();
-  if (save.trail) openTrail(DELIVERIES.find((d) => d.id === save.trail.id), save.trail);
+  if (save.trail) openTrail(DELIVERIES.find((d) => d.id === save.trail.id), save.trail); else openVillage();
 })();
 </script>
 </body>
