@@ -1,0 +1,80 @@
+{
+ "ask-mole-1": {
+  "hash": "24928ec61b6b",
+  "heard": "A parcel for Mole. It is our very first one. Can you draw a trail for me?",
+  "match": 1.0,
+  "seconds": 5.62
+ },
+ "ask-mole-more": {
+  "hash": "bb59008f338d",
+  "heard": "More mail for Mole. Can you draw a trail for me?",
+  "match": 1.0,
+  "seconds": 3.38
+ },
+ "thanks-mole-1": {
+  "hash": "fd5356f97121",
+  "heard": "Oh, my very first parcel. Thank you.",
+  "match": 1.0,
+  "seconds": 4.84
+ },
+ "thanks-mole-more": {
+  "hash": "05ef6d7b38cc",
+  "heard": "Is that for me? Oh, thank you.",
+  "match": 1.0,
+  "seconds": 3.4
+ },
+ "reveal": {
+  "hash": "2dfbbd302a2f",
+  "heard": "Oh look, your flowers made a letter.",
+  "match": 1.0,
+  "seconds": 3.0
+ },
+ "letter-i": {
+  "hash": "e64bc4f16258",
+  "heard": "It's the letter I.",
+  "match": 1.0,
+  "seconds": 1.23
+ },
+ "move-mole": {
+  "hash": "fd1456436408",
+  "heard": "Hello, could I live here near you?",
+  "match": 1.0,
+  "seconds": 3.47
+ },
+ "spot-mole": {
+  "hash": "a4206017c7fe",
+  "heard": "Oh yes, right here.",
+  "match": 1.0,
+  "seconds": 2.45
+ },
+ "door-mole": {
+  "hash": "9852fdbf1b9c",
+  "heard": "I love that door.",
+  "match": 1.0,
+  "seconds": 2.11
+ },
+ "path-mole": {
+  "hash": "54b77045cc75",
+  "heard": "Now, can you draw a path to his door?",
+  "match": 1.0,
+  "seconds": 2.28
+ },
+ "welcome-mole": {
+  "hash": "02d0af296c75",
+  "heard": "I'm home. Thank you, trail maker.",
+  "match": 1.0,
+  "seconds": 4.66
+ },
+ "hello-mole": {
+  "hash": "4d8aab72becb",
+  "heard": "Hello, Hello",
+  "match": 1.0,
+  "seconds": 1.4
+ },
+ "burrow": {
+  "hash": "6b4a324ff794",
+  "heard": "The post office is open.",
+  "match": 1.0,
+  "seconds": 2.02
+ }
+}

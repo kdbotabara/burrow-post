@@ -2,3 +2,7 @@
 *[Bb]rief*
 *Guise*instructions*
 *Guise*test*frame*
+
+# Real voice recordings stay off GitHub
+recordings/
+__pycache__/
