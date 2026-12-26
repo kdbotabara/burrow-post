@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Burrow Post: pen test</title>
+<title>Burrow Post</title>
 <script>
   // Guise SP: is the game inside Guise, and which theme is showing?
   const GUISE = (() => {
@@ -29,357 +29,570 @@
 <style>
 /* Values used outside Guise. Inside it, Guise's own replace them. */
 :root {
-  --g-page: #e9efdc; --g-page-ink: #33402c; --g-paper: #fffdf4; --g-accent: #4f7a3a; --g-line: #c3cfae;
-  --g-body: system-ui, sans-serif; --g-head: Georgia, serif; --g-head-weight: 600;
-  --g-panel-bg: #fffdf4; --g-panel-border: 1px solid #c3cfae; --g-panel-shadow: none; --g-panel-radius: 16px; --g-panel-ink: #33402c;
-  --g-tool-bg: #fffdf4; --g-tool-border: 2px solid #9db47f; --g-tool-shadow: none; --g-tool-radius: 16px; --g-tool-ink: #33402c;
-  --g-tool-on-bg: #4f7a3a; --g-tool-on-border: 2px solid #35562a; --g-tool-on-shadow: none; --g-tool-on-ink: #fffdf4;
+  --g-page: #e9efdc; --g-page-ink: #33402c; --g-body: system-ui, sans-serif;
+  --g-main-bg: #f6d98a; --g-main-border: 2px solid #b98a2e; --g-main-shadow: none; --g-main-radius: 24px; --g-main-ink: #33402c;
+  --g-art-sky: #bfe0ea; --g-art-far: #8fbf7a; --g-art-near: #5f9450; --g-art-light: #fff3c4;
+  --g-art-card: #fffaf0; --g-art-ink: #3b2f2a; --g-art-pop: #f2b33d; --g-art-pop2: #e07a5f;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
 html, body, body * { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
-body { background: var(--g-page); color: var(--g-page-ink); font: 17px/1.3 var(--g-body); }
+body { background: var(--g-page); color: var(--g-page-ink); font: 18px/1.3 var(--g-body); }
 .guise { color-scheme: normal; background: transparent; }
 .guise body { background: transparent; }
-h2 { font: var(--g-head-weight) 20px/1.2 var(--g-head); margin: 0 0 6px; }
+.g-main { background: var(--g-main-bg); border: var(--g-main-border); box-shadow: var(--g-main-shadow); border-radius: var(--g-main-radius); color: var(--g-main-ink); }
 
-.g-panel { background: var(--g-panel-bg); border: var(--g-panel-border); box-shadow: var(--g-panel-shadow); border-radius: var(--g-panel-radius); color: var(--g-panel-ink); }
-.g-tool  { background: var(--g-tool-bg); border: var(--g-tool-border); box-shadow: var(--g-tool-shadow); border-radius: var(--g-tool-radius); color: var(--g-tool-ink); }
-.g-tool[aria-pressed="true"] { background: var(--g-tool-on-bg); border: var(--g-tool-on-border); box-shadow: var(--g-tool-on-shadow); color: var(--g-tool-on-ink); }
+#scene { position: relative; height: 100%; overflow: hidden; border-radius: 12px; background: var(--m-ground); contain: strict; }
+#scene > *, #world > * { position: absolute; }
+#hills, #world, #flowers, #trail { left: 0; top: 0; width: 100%; height: 100%; }
+svg { display: block; overflow: visible; }
+#hills, #trail, #flowers, .who, #spark, #parcel, #ring { pointer-events: none; }
+.who, #spark, #parcel { left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; }
+#ring { left: -16px; top: -16px; width: 32px; height: 32px; border: 3px solid var(--g-art-light); border-radius: 50%; visibility: hidden; }
+.trailing { cursor: none; }
+button { appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; }
+button:focus { outline: none; }
+button:focus-visible { outline: 4px solid var(--g-art-pop); }
+#home { left: 50%; top: 50%; width: 660px; height: 660px; margin: -340px 0 0 -330px; }
+#home.pressed #home-bunny { transform: translateY(6px); }
+#again { left: calc(50% + 170px); top: 34%; width: 136px; height: 136px; }
+#again.pressed { transform: translateY(3px); filter: brightness(.88); }
+[hidden] { display: none !important; }
 
-#app { height: 100%; display: grid; gap: 12px; grid-template: minmax(0, 1fr) / 300px minmax(0, 1fr) 136px; }
-#panel { padding: 16px 20px; overflow: hidden; display: flex; flex-direction: column; gap: 16px; }
-#paper { position: relative; overflow: hidden; background: var(--g-paper); border: 1px solid var(--g-line); border-radius: 12px; cursor: crosshair; contain: strict; }
-#ink { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* The picture sits over her ink, so its lines stay visible while she colors. */
-#picture { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; fill: none; stroke: var(--g-panel-ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-#ring { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border: 3px solid var(--g-accent); border-radius: 50%; pointer-events: none; visibility: hidden; }
-#tools { display: flex; flex-direction: column; gap: 12px; }
-#tools button { font: 600 18px/1.2 var(--g-body); min-height: 112px; padding: 8px; }
-#tools button:active { transform: translateY(2px); filter: brightness(.88); }
-#keys { font-size: 16px; }
-
-.row { display: flex; justify-content: space-between; gap: 10px; line-height: 27px; white-space: nowrap; }
-.row b { font-variant-numeric: tabular-nums; }
-#track { height: 14px; margin: 3px 0 5px; border: 1px solid currentColor; border-radius: 7px; overflow: hidden; }
-#bar { height: 100%; background: var(--g-accent); transform: scaleX(0); transform-origin: 0 0; }
-.check { display: flex; gap: 10px; align-items: center; padding: 3px 0; line-height: 1.2; }
-.check i { flex: none; width: 26px; height: 26px; border: 2px solid currentColor; border-radius: 50%; font: 700 17px/22px system-ui, sans-serif; text-align: center; }
-.check.done i { background: var(--g-panel-ink); }
-.check.done i::before { content: ""; display: block; width: 6px; height: 12px; margin: 2px auto 0; border: solid var(--g-paper); border-width: 0 3px 3px 0; transform: rotate(45deg); }
-.check b { display: block; }
-.check span { font-size: 16px; }
-
-@media (orientation: portrait) {
-  #app { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
-  #panel { flex-direction: row; gap: 32px; }
-  #panel > section { flex: 1; min-width: 0; }
-  #tools { flex-direction: row; }
-  #tools button { flex: 1; min-height: 104px; }
-}
+/* Everyone is drawn standing on the point 0,0 */
+.fur { fill: var(--g-art-card); } .mole { fill: var(--m-mole); } .soil { fill: var(--m-soil); }
+.line { stroke: var(--g-art-ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.ink { fill: var(--g-art-ink); } .pop { fill: var(--g-art-pop); } .pop2 { fill: var(--g-art-pop2); } .none { fill: none; }
+.ears, .head { transform-origin: 0 -58px; }
+.ears .l { transform: rotate(-24deg); transform-origin: -9px -78px; }
+.ears .r { transform: rotate(30deg); transform-origin: 9px -78px; }
+.perky .ears .l { transform: rotate(-5deg); }
+.perky .ears .r { transform: rotate(5deg); }
+.sniff .head { transform: translate(0, 16px) rotate(14deg); }
 </style>
 </head>
 <body>
-<main id="app">
-  <div id="panel" class="g-panel">
-    <section>
-      <h2>Pen test</h2>
-      <div class="row">Using <b id="r-type">nothing yet</b></div>
-      <div class="row">Doing <b id="r-state">waiting</b></div>
-      <div class="row">Pressure <b id="r-pressure">–</b></div>
-      <div id="track"><div id="bar"></div></div>
-      <div class="row">Last stroke <b id="r-last">–</b></div>
-      <div class="row">Softest stroke <b id="r-soft">–</b></div>
-      <div class="row">Firmest stroke <b id="r-firm">–</b></div>
-      <div class="row">Points a second <b id="r-rate">–</b></div>
-      <div class="row">Button code <b id="r-buttons">–</b></div>
-      <div class="row">Touches ignored <b id="r-touch">0</b></div>
-      <div class="row">Strokes cut off <b id="r-cut">0</b></div>
-    </section>
-    <section id="checks">
-      <h2>Try each one</h2>
-      <div class="check" id="c-pen"><i></i><div><b>Pen</b><span>Draw on the paper</span></div></div>
-      <div class="check" id="c-pressure"><i></i><div><b>Pressure</b><span>Press softly, then firmly</span></div></div>
-      <div class="check" id="c-hover"><i></i><div><b>Hover</b><span>Hold the tip just above</span></div></div>
-      <div class="check" id="c-eraser"><i></i><div><b>Eraser</b><span>Flip the pen and rub</span></div></div>
-      <div class="check" id="c-palm"><i></i><div><b>Palm</b><span>Rest a hand on the paper</span></div></div>
-    </section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="mole-face">
+    <ellipse class="mole line" cx="0" cy="-52" rx="34" ry="32"/>
+    <path class="none line" d="M-20 -60 q5 -6 10 0 M10 -60 q5 -6 10 0"/>
+    <ellipse class="fur" cx="0" cy="-42" rx="17" ry="12"/><circle class="pop2" cx="0" cy="-48" r="8"/>
+    <path class="none line" d="M-7 -37 q7 7 14 0"/>
+  </g>
+  <g id="gift">
+    <rect class="pop line" x="-27" y="-46" width="54" height="46" rx="5"/>
+    <path class="none line" d="M0 -46 V0"/>
+    <circle class="fur line" cx="0" cy="-24" r="19"/><use href="#mole-face" transform="translate(0 0) scale(.42)" y="-4"/>
+  </g>
+  <g id="bunny-body">
+    <ellipse class="fur line" cx="-13" cy="-4" rx="13" ry="7"/><ellipse class="fur line" cx="13" cy="-4" rx="13" ry="7"/>
+    <ellipse class="fur line" cx="0" cy="-27" rx="24" ry="25"/>
+    <path class="none line" d="M-19 -42 L17 -14"/>
+    <rect class="pop2 line" x="6" y="-24" width="26" height="19" rx="4"/><path class="none line" d="M7 -22 L19 -13 L31 -22"/>
+  </g>
+  <g id="burrow">
+    <path class="soil line" d="M-170 0 C-170 -150 -90 -215 0 -215 S170 -150 170 0 Z"/>
+    <path class="ink" d="M-62 0 V-78 A62 62 0 0 1 62 -78 V0 Z"/>
+    <path class="pop line" d="M-50 0 V-76 A50 50 0 0 1 50 -76 V0 Z"/>
+    <circle class="ink" cx="32" cy="-56" r="6"/><path class="line" d="M-20 -84 H20" stroke-width="7"/>
+    <rect class="fur line" x="-36" y="-186" width="72" height="42" rx="5"/><path class="none line" d="M-34 -184 L0 -160 L34 -184"/>
+  </g>
+</defs></svg>
+
+<main id="scene">
+  <svg id="hills" aria-hidden="true"></svg>
+  <div id="world" hidden>
+    <svg id="trail" aria-hidden="true"></svg>
+    <canvas id="flowers"></canvas>
+    <svg id="spark" aria-hidden="true"><path fill="var(--g-art-light)" stroke="var(--g-art-ink)" stroke-width="2" stroke-linejoin="round" d="M0 -26 L7 -7 L26 0 L7 7 L0 26 L-7 7 L-26 0 L-7 -7 Z"/></svg>
+    <svg id="friend" class="who" aria-hidden="true">
+      <ellipse class="soil line" cx="0" cy="-2" rx="58" ry="17"/>
+      <g id="friend-top"><path class="mole line" d="M-34 -4 V-52 H34 V-4 Z"/><use href="#mole-face"/>
+        <path class="none" stroke="var(--m-mole)" stroke-width="13" stroke-linecap="round" d="M-32 -26 L-42 -10"/>
+        <g id="friend-arm" style="transform-origin:32px -28px"><path class="none line" style="stroke-width:19" d="M32 -28 L52 -50"/><path class="none" stroke="var(--m-mole)" stroke-width="13" stroke-linecap="round" d="M32 -28 L52 -50"/></g></g>
+    </svg>
+    <svg id="bunny" class="who" aria-hidden="true">
+      <use href="#bunny-body"/>
+      <g class="head">
+        <g class="ears"><ellipse class="fur line l" cx="-10" cy="-102" rx="8" ry="25"/><ellipse class="fur line r" cx="10" cy="-102" rx="8" ry="25"/></g>
+        <ellipse class="fur line" cx="0" cy="-64" rx="25" ry="21"/>
+        <g id="eyes"><circle class="ink" cx="-9" cy="-67" r="3.6"/><circle class="ink" cx="9" cy="-67" r="3.6"/></g>
+        <path class="pop2" d="M-5 -60 H5 L0 -54 Z"/>
+      </g>
+    </svg>
+    <svg id="parcel" aria-hidden="true"><use href="#gift"/></svg>
   </div>
-  <div id="paper"><canvas id="ink"></canvas><svg id="picture" viewBox="-350 -350 700 700" aria-hidden="true"></svg><div id="ring"></div></div>
-  <div id="tools">
-    <button class="g-tool" id="next">Next picture</button>
-    <button class="g-tool" id="clear">Clear paper</button>
-    <button class="g-tool" id="reset">Reset readings</button>
-    <button class="g-tool" id="finger" aria-pressed="false">Finger drawing: off</button>
-    <div id="keys" hidden>Test keys: hold E to erase. 1 soft, 2 medium, 3 firm.</div>
-  </div>
+  <button id="home" aria-label="Start the delivery">
+    <svg width="660" height="660" viewBox="-330 -500 660 660" aria-hidden="true">
+      <g transform="translate(-95 40) scale(1.25)"><use href="#burrow"/></g>
+      <g id="home-bunny"><g class="perky" transform="translate(165 95) scale(1.9)">
+        <use href="#bunny-body"/>
+        <g class="ears"><ellipse class="fur line l" cx="-10" cy="-102" rx="8" ry="25"/><ellipse class="fur line r" cx="10" cy="-102" rx="8" ry="25"/></g>
+        <ellipse class="fur line" cx="0" cy="-64" rx="25" ry="21"/><circle class="ink" cx="-9" cy="-67" r="3.6"/><circle class="ink" cx="9" cy="-67" r="3.6"/>
+        <path class="pop2" d="M-5 -60 H5 L0 -54 Z"/>
+        <g transform="translate(0 -128)"><use href="#gift"/></g>
+        <path class="none line" style="stroke-width:13" d="M-21 -36 L-34 -80 L-25 -134 M21 -36 L34 -80 L25 -134"/>
+        <path class="none" stroke="var(--g-art-card)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-21 -36 L-34 -80 L-25 -134 M21 -36 L34 -80 L25 -134"/>
+      </g></g>
+    </svg>
+  </button>
+  <button id="again" class="g-main" aria-label="Back to the burrow" hidden>
+    <svg width="130" height="130" viewBox="-190 -270 380 320" aria-hidden="true"><use href="#burrow"/></svg>
+  </button>
+  <div id="ring"></div>
 </main>
 <script>
+'use strict';
+// ======================= DATA: change these freely =======================
+
+// Letter shapes. Each stroke is an SVG path in a box 100 by 100, drawn in this order and direction.
+const LETTERS = {
+  I: { strokes: ['M50 0 V100'], name: 'i-name' }
+};
+
+// Deliveries, in order.
+const DELIVERIES = [
+  { id: 'mole-1', friend: 'mole', letter: 'I', ask: 'ask-mole-1', thanks: 'thanks-mole' }
+];
+
+// Every spoken line, by ID, so recordings can replace them later.
+// Letter sounds are left out on purpose: built-in voices say them badly, so they wait for a recording.
+const LINES = {
+  'ask-mole-1': 'This is for Mole! Can you make me a trail?',
+  'thanks-mole': 'My first parcel! Thank you!',
+  'reveal': 'Look! Your flowers made a letter.',
+  'i-name': 'I'
+};
+
+// Set from her pen test. Lengths are in world units: 100 is about 2 cm on the Surface.
+const TUNE = {
+  softBelow: 0.40, firmAbove: 0.55,           // daisies below, sunflowers above
+  smoothMs: 70,
+  pathStart: 142, pathMin: 100, pathMax: 175, // about 3 cm, 2 cm and 3.5 cm
+  letterSize: 440, flowerGap: 31,
+  graze: 6                                    // pen touches shorter than this are ignored
+};
+const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
+
 (() => {
-  'use strict';
   const $ = (id) => document.getElementById(id);
-  const paper = $('paper'), canvas = $('ink'), ring = $('ring'), ctx = canvas.getContext('2d');
+  const scene = $('scene'), world = $('world'), canvas = $('flowers'), ctx = canvas.getContext('2d');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  // ---- Pictures to follow or color. Drawn around the middle, 700 across. '' is blank paper. ----
-  // One side of a wavy road, always the same distance from its middle.
-  const roadEdge = (side) => {
-    let d = '';
-    for (let x = -270; x <= 270; x += 10) {
-      const a = x / 270 * Math.PI, y = 100 * Math.sin(a), slope = 100 * Math.PI / 270 * Math.cos(a), n = Math.hypot(1, slope);
-      d += (d ? 'L' : 'M') + (x - side * slope / n).toFixed(1) + ' ' + (y + side / n).toFixed(1);
-    }
-    return `<path d="${d}"/>`;
-  };
-  const PICTURES = [
-    '',
-    // A road to follow, from the dot to the ring
-    roadEdge(-60) + roadEdge(60) +
-    '<circle cx="-225" cy="-50" r="16" style="fill:var(--g-panel-ink)"/><circle cx="225" cy="50" r="20"/>',
-    // A balloon
-    '<path d="M0 110 C-150 40 -200 -60 -200 -140 A200 190 0 0 1 200 -140 C200 -60 150 40 0 110 Z"/>' +
-    '<path d="M0 110 L-28 150 H28 Z M0 150 C-60 210 60 260 0 335"/><path d="M-130 -170 Q-115 -240 -60 -265"/>',
-    // A flower
-    '<path d="M0 -190 m-75 0 a75 75 0 0 1 150 0 a75 75 0 0 1 75 130 a75 75 0 0 1 -75 130 a75 75 0 0 1 -150 0 a75 75 0 0 1 -75 -130 a75 75 0 0 1 75 -130 Z"/>' +
-    '<circle cx="0" cy="-60" r="70"/><path d="M0 145 V335 M0 290 C-50 190 -140 190 -180 210 C-150 290 -70 320 0 290 M0 290 C50 190 140 190 180 210 C150 290 70 320 0 290"/>',
-    // A fish
-    '<path d="M-310 0 C-210 -200 60 -210 180 0 C60 210 -210 200 -310 0 Z M180 0 L320 -130 Q280 0 320 130 Z"/>' +
-    '<circle cx="-195" cy="-40" r="16" style="fill:var(--g-panel-ink)"/><path d="M-110 -125 Q-50 0 -110 125 M10 -60 Q60 0 10 60"/>'
-  ];
-  let picture = 0;
-
-  // ---- Settings to tune after trying the real pen ----
-  const LIGHT_BELOW = 0.30, FIRM_ABOVE = 0.55;   // where soft, medium and firm meet
-  const WIDTH_MIN = 3, WIDTH_MAX = 34;           // line width, CSS px
-  const ERASER_WIDTH = 48;
-  const SMOOTH_MS = 45;                          // larger = calmer pressure
-  const FRAME_MS = 30;                           // wait between frames; lands on 30 a second
-  const READING_MS = 100;                        // readings change at most 10 times a second
-
-  // Mouse testing on a PC, only with ?test in the address
-  const TEST = /[?&]test\b/.test(location.search);
-  const keys = { erase: false, pressure: 0.5 };
-  if (TEST) {
-    $('keys').hidden = false;
-    addEventListener('keydown', (e) => {
-      const k = e.key.toLowerCase();
-      if (k === 'e') keys.erase = true;
-      if (k === '1') keys.pressure = 0.15;
-      if (k === '2') keys.pressure = 0.45;
-      if (k === '3') keys.pressure = 0.85;
-    });
-    addEventListener('keyup', (e) => { if (e.key.toLowerCase() === 'e') keys.erase = false; });
-    addEventListener('blur', () => { keys.erase = false; });
+  // ======================= SAVING =======================
+  const blank = () => ({ v: SAVE_VERSION, path: TUNE.pathStart, easy: 0, drawn: {}, trail: null });
+  function load() {
+    const s = blank();
+    try {
+      const o = JSON.parse(localStorage.getItem(SAVE_KEY));
+      if (!o || typeof o !== 'object') return s;
+      if (Number.isFinite(o.path)) s.path = clamp(o.path, TUNE.pathMin, TUNE.pathMax);
+      if (Number.isFinite(o.easy)) s.easy = o.easy;
+      if (o.drawn && typeof o.drawn === 'object') s.drawn = o.drawn;
+      const t = o.trail;
+      if (t && DELIVERIES.some((d) => d.id === t.id) && [t.stroke, t.progress, t.planted, t.strays].every(Number.isFinite) && Array.isArray(t.flowers)
+        && t.flowers.length && t.flowers.every((f) => Array.isArray(f) && f.length === 4 && f.every(Number.isFinite) && KINDS[f[2]])) s.trail = t;
+    } catch (_) {}
+    return s;
   }
+  function store() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) {} }
 
-  // ---- The drawing, kept as data so turning the screen or changing theme loses nothing ----
-  // Points are measured from the middle of the paper, so they survive a change of shape.
-  let strokes = [], live = null;
-  let W = 1, H = 1, scale = 1, box = { left: 0, top: 0 };
-  let inkColor = '#000';
-  let fingerOn = false;
-  let pressureIsReal = false;                    // false until the pen sends values that vary
-
-  const fresh = () => ({ type: null, state: 'waiting', pressure: null, last: null, soft: null, firm: null,
-    rate: null, buttons: null, touches: 0, cut: 0, seen: new Set(), lo: 1, hi: 0, done: {} });
-  let R = fresh();
-
-  const level = (p) => p < LIGHT_BELOW ? 'soft' : p > FIRM_ABOVE ? 'firm' : 'medium';
-  const lineWidth = (p) => WIDTH_MIN + (WIDTH_MAX - WIDTH_MIN) * p;
-
-  // ---- Drawing ----
-  function setTransform() {
-    const d = canvas.width / W;
-    ctx.setTransform(d * scale, 0, 0, d * scale, canvas.width / 2, canvas.height / 2);
-    ctx.lineCap = ctx.lineJoin = 'round';
-  }
-  // Draws only the part of a stroke that hasn't been drawn yet.
-  function drawStroke(s, finish) {
-    const p = s.points;
-    const style = (pt) => {
-      ctx.globalCompositeOperation = pt.erase ? 'destination-out' : 'source-over';
-      ctx.strokeStyle = inkColor;
-      ctx.lineWidth = pt.erase ? ERASER_WIDTH : lineWidth(pt.p);
-    };
-    if (s.drawn === 0 && p.length) {
-      // A zero-length line draws nothing, so a tap is a filled dot.
-      style(p[0]); ctx.fillStyle = inkColor; ctx.beginPath(); ctx.arc(p[0].x, p[0].y, ctx.lineWidth / 2, 0, 7); ctx.fill(); s.drawn = 1;
-    }
-    for (let i = s.drawn; i < p.length; i++) {
-      const a = p[Math.max(0, i - 2)], b = p[i - 1], c = p[i];
-      style(c); ctx.beginPath();
-      if (i === 1) ctx.moveTo(b.x, b.y); else ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
-      ctx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2);
-      ctx.stroke();
-    }
-    s.drawn = Math.max(s.drawn, p.length);
-    if (finish && p.length > 1) {
-      const b = p[p.length - 2], c = p[p.length - 1];
-      style(c); ctx.beginPath(); ctx.moveTo((b.x + c.x) / 2, (b.y + c.y) / 2); ctx.lineTo(c.x, c.y); ctx.stroke();
-    }
-  }
-  function redrawAll() {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    setTransform();
-    for (const s of strokes) { s.drawn = 0; drawStroke(s, s !== live); }
-  }
-  function readTheme() {
-    inkColor = getComputedStyle(document.documentElement).getPropertyValue('--g-accent').trim() || '#4f7a3a';
-  }
-  function measure() { box = canvas.getBoundingClientRect(); }
-  function resize() {
-    measure();
-    if (!box.width || !box.height) return;
-    W = box.width; H = box.height;
-    const d = Math.min(window.devicePixelRatio || 1, 1.25);
-    canvas.width = Math.round(W * d); canvas.height = Math.round(H * d);
-    // Shrink the drawing only if it would no longer fit.
-    let mx = picture ? 350 : 0, my = mx;
-    for (const s of strokes) for (const p of s.points) { mx = Math.max(mx, Math.abs(p.x)); my = Math.max(my, Math.abs(p.y)); }
-    scale = Math.min(1, W / (2 * mx + WIDTH_MAX), H / (2 * my + WIDTH_MAX));
-    const pic = $('picture'); pic.style.width = pic.style.height = 700 * scale + 'px';
-    redrawAll();
-  }
-
-  // ---- Frames: asked for by input, never repeating by themselves ----
-  let frameWaiting = false, lastFrame = -1e9, hover = null;
+  // ======================= FRAMES: only while something moves, 30 a second at most =======================
+  const moving = new Set(), jobs = new Map();
+  let frameWaiting = false, lastFrame = -1e9;
   function askFrame() {
     if (frameWaiting) return;
     frameWaiting = true;
-    const wait = FRAME_MS - (performance.now() - lastFrame);
+    const wait = 30 - (performance.now() - lastFrame);
     if (wait > 1) setTimeout(() => requestAnimationFrame(frame), wait); else requestAnimationFrame(frame);
   }
+  const attempt = (f) => { try { f(); } catch (e) { console.error(e); } };   // one slip must not freeze the game
   function frame() {
-    frameWaiting = false; lastFrame = performance.now();
-    if (live) drawStroke(live, false);
-    if (hover) { ring.style.transform = `translate(${hover.x}px,${hover.y}px)`; ring.style.visibility = 'visible'; }
-    else ring.style.visibility = 'hidden';
+    const now = lastFrame = performance.now();
+    const todo = [...jobs.values()]; jobs.clear();
+    for (const f of todo) attempt(f);
+    for (const m of [...moving]) {
+      const t = clamp((now - m.from) / m.ms, 0, 1);
+      attempt(() => m.draw(t));
+      if (t === 1) { moving.delete(m); m.done(); }
+    }
+    frameWaiting = false;
+    if (moving.size || jobs.size) askFrame();
   }
-  let readingTimer = 0, lastReading = -1e9;
-  function askReadings() {
-    if (readingTimer) return;
-    readingTimer = setTimeout(showReadings, Math.max(0, READING_MS - (performance.now() - lastReading)));
-  }
-  function put(id, text) { const e = $(id); if (e.textContent !== text) e.textContent = text; }
-  const num = (v) => v == null ? '–' : `${v.toFixed(2)} ${level(v)}`;
-  function showReadings() {
-    readingTimer = 0; lastReading = performance.now();
-    put('r-type', R.type ? { pen: 'pen', touch: 'finger', mouse: 'mouse' }[R.type] || R.type : 'nothing yet');
-    put('r-state', R.state);
-    put('r-pressure', num(R.pressure));
-    $('bar').style.transform = `scaleX(${R.pressure || 0})`;
-    put('r-last', num(R.last)); put('r-soft', num(R.soft)); put('r-firm', num(R.firm));
-    put('r-rate', R.rate == null ? '–' : String(R.rate));
-    put('r-buttons', R.buttons == null ? '–' : String(R.buttons));
-    put('r-touch', String(R.touches)); put('r-cut', String(R.cut));
-    for (const c of ['pen', 'pressure', 'hover', 'eraser', 'palm']) $('c-' + c).classList.toggle('done', !!R.done[c]);
+  const soon = (name, f) => { jobs.set(name, f); askFrame(); };   // once, in the next frame
+  const play = (ms, draw) => new Promise((done) => { moving.add({ from: performance.now(), ms, draw, done }); askFrame(); });
+  const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+
+  // ======================= VOICE: only voices on the device, so nothing goes online =======================
+  const synth = window.speechSynthesis;
+  if (synth) synth.getVoices();
+  function say(...ids) {
+    if (!synth) return;
+    try {
+      synth.cancel();
+      const mine = synth.getVoices().filter((v) => v.localService && /^en/i.test(v.lang));
+      const voice = mine.find((v) => /^en.US/i.test(v.lang)) || mine[0];
+      if (!voice) return;
+      for (const id of ids) {
+        const u = new SpeechSynthesisUtterance(LINES[id]);
+        u.voice = voice; u.lang = voice.lang; u.rate = 0.88; u.pitch = 1.1; u.volume = 0.8;
+        synth.speak(u);
+      }
+    } catch (_) {}
   }
 
-  // ---- The pen ----
-  const isEraser = (e) => (e.buttons & 32) !== 0 || e.button === 5 || (TEST && e.pointerType === 'mouse' && keys.erase);
-  function rawPressure(e) {
-    if (e.pointerType === 'mouse') return keys.pressure;
-    if (e.pointerType !== 'pen') return 0.5;
-    if (e.pressure > 0) {
-      R.lo = Math.min(R.lo, e.pressure); R.hi = Math.max(R.hi, e.pressure);
-      if (R.seen.size < 8) R.seen.add(e.pressure);
-      if (R.seen.size >= 8 && R.hi - R.lo > 0.2) { pressureIsReal = true; if (!isEraser(e)) R.done.pressure = true; }
-      return e.pressure;
-    }
-    return pressureIsReal ? 0 : 0.5;             // a pen that sends no pressure draws medium
-  }
-  function addPoint(e) {
-    const s = live, raw = rawPressure(e), erase = isEraser(e);
-    const dt = Math.max(0, e.timeStamp - s.time); s.time = e.timeStamp;
-    s.p = s.p == null ? raw : s.p + (raw - s.p) * (1 - Math.exp(-dt / SMOOTH_MS));
-    s.sum += raw; s.count++;
-    if (erase) s.erased = true;
-    const x = (e.clientX - box.left - W / 2) / scale, y = (e.clientY - box.top - H / 2) / scale;
-    const q = s.points[s.points.length - 1];
-    if (!q || Math.hypot(x - q.x, y - q.y) >= 1 || Math.abs(s.p - q.p) > 0.03 || q.erase !== erase) s.points.push({ x, y, p: s.p, erase });
-  }
-  function note(e) {
-    R.type = e.pointerType; R.buttons = e.buttons;
-    if (e.pointerType === 'pen') R.done.pen = true;
-    if (live && live.id === e.pointerId) {
-      const erasing = isEraser(e);
-      if (erasing && e.pointerType === 'pen') R.done.eraser = true;
-      R.state = erasing ? 'erasing' : 'drawing'; R.pressure = live.p;
-    }
-    askReadings();
-  }
-  function endStroke(cut) {
-    const s = live; if (!s) return;
-    drawStroke(s, true); live = null;
-    if (cut) R.cut++;
-    if (!s.erased) {
-      const avg = s.sum / s.count; R.last = avg;
-      R.soft = R.soft == null ? avg : Math.min(R.soft, avg);
-      R.firm = R.firm == null ? avg : Math.max(R.firm, avg);
-    }
-    const ms = s.time - s.began; if (ms > 150) R.rate = Math.round(s.count / ms * 1000);
-    R.state = 'waiting'; R.pressure = null;
-    askReadings();
+  // ======================= COLORS =======================
+  let C = {}, sprites = [];
+  function readColors() {
+    const css = getComputedStyle(document.documentElement);
+    const rgb = (name) => {
+      ctx.fillStyle = '#888'; ctx.fillStyle = css.getPropertyValue('--g-art-' + name).trim();
+      const h = ctx.fillStyle; return h[0] === '#' ? [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) : h.match(/[\d.]+/g).slice(0, 3).map(Number);
+    };
+    const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+    const lum = (c) => (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]) / 255;
+    const a = {}; for (const k of ['sky', 'far', 'near', 'light', 'card', 'ink', 'pop', 'pop2']) a[k] = rgb(k);
+    const dim = lum(a.card) < 0.4;                          // themes with dark paper stay dark, with no green mixed in
+    const ground = dim ? mix(a.near, a.far, 0.55) : GUISE.look ? mix(mix(a.far, a.near, 0.25), [104, 150, 84], 0.45) : a.far;
+    const css3 = (c) => `rgb(${c.join()})`;
+    C = { ground, path: mix(ground, a.light, dim ? 0.22 : 0.38), letter: mix(ground, a.light, dim ? 0.4 : 0.62), grass: mix(ground, a.near, 0.35),
+      hill: mix(ground, a.sky, 0.4), hill2: mix(ground, a.sky, 0.7), sky: dim ? a.sky : mix(a.sky, a.light, 0.12), mole: mix(a.card, a.ink, dim ? 0.25 : 0.5), soil: mix(a.ink, a.pop, dim ? 0.1 : 0.4),
+      petal: dim ? a.light : a.card, pop: a.pop, pop2: a.pop2, light: a.light, ink: dim ? a.near : a.ink };
+    if (dim) C.soil = mix(a.near, a.far, 0.9);
+    for (const k in C) C[k] = css3(C[k]);
+    for (const k of ['ground', 'mole', 'soil']) scene.style.setProperty('--m-' + k, C[k]);
   }
 
-  paper.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    if (e.pointerType === 'touch' && !fingerOn) { R.touches++; R.done.palm = true; askReadings(); return; }
-    if (live) { if (e.pointerType === 'pen' && live.type !== 'pen') endStroke(true); else return; }
-    measure();
-    try { paper.setPointerCapture(e.pointerId); } catch (_) {}
-    live = { id: e.pointerId, type: e.pointerType, points: [], drawn: 0, p: null, sum: 0, count: 0, began: e.timeStamp, time: e.timeStamp, erased: false };
-    strokes.push(live); hover = null;
-    addPoint(e); note(e); askFrame();
-  });
-  paper.addEventListener('pointermove', (e) => {
-    if (live && e.pointerId === live.id) {
-      const all = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-      for (const c of all.length ? all : [e]) addPoint(c);
-      note(e); askFrame();
-    } else if (!live && e.pointerType !== 'touch' && e.buttons === 0) {
-      hover = { x: e.clientX - box.left, y: e.clientY - box.top };
-      if (e.pointerType === 'pen') R.done.hover = true;
-      R.state = 'hovering'; note(e); askFrame();
-    }
-  });
-  const lift = (cut) => (e) => { if (live && e.pointerId === live.id) endStroke(cut); };
-  paper.addEventListener('pointerup', lift(false));
-  paper.addEventListener('pointercancel', lift(true));
-  paper.addEventListener('lostpointercapture', lift(true));
-  paper.addEventListener('pointerleave', (e) => {
-    if (live || e.pointerType === 'touch') return;
-    hover = null; R.state = 'waiting'; askReadings(); askFrame();
-  });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) endStroke(true); });
-
-  // ---- Keep the browser's own gestures out ----
-  const stop = (e) => e.preventDefault();
-  for (const t of ['contextmenu', 'selectstart', 'dragstart', 'gesturestart']) document.addEventListener(t, stop);
-  for (const t of ['touchstart', 'touchmove']) paper.addEventListener(t, stop, { passive: false });
-  document.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
-  // A hand that lands on a button while the pen is drawing doesn't press it.
-  let blocked = false;
-  $('tools').addEventListener('pointerdown', (e) => { blocked = !!live && e.pointerType === 'touch'; }, true);
-  $('tools').addEventListener('click', (e) => { if (blocked) { blocked = false; e.stopPropagation(); e.preventDefault(); } }, true);
-
-  // ---- Buttons ----
-  // A new picture comes on a clean sheet. The readings carry on.
-  $('next').onclick = () => { picture = (picture + 1) % PICTURES.length; $('picture').innerHTML = PICTURES[picture]; $('clear').onclick(); };
-  $('clear').onclick = () => { live = null; strokes = []; resize(); };
-  $('reset').onclick = () => { R = fresh(); pressureIsReal = false; showReadings(); };
-  $('finger').onclick = () => {
-    fingerOn = !fingerOn;
-    if (!fingerOn && live && live.type === 'touch') endStroke(true);
-    $('finger').setAttribute('aria-pressed', fingerOn);
-    $('finger').textContent = 'Finger drawing: ' + (fingerOn ? 'on' : 'off');
+  // ======================= FLOWERS: pictures made once, then stamped =======================
+  const KINDS = [
+    { size: 36, petals: 9, long: 0.5, wide: 0.13, eye: 0.17, petal: 'petal', middle: 'pop' },    // daisy: light touch
+    { size: 44, petals: 5, long: 0.46, wide: 0.23, eye: 0.15, petal: 'pop2', middle: 'light' },  // five petals: medium
+    { size: 60, petals: 14, long: 0.5, wide: 0.1, eye: 0.27, petal: 'pop', middle: 'ink' }       // sunflower: firm touch
+  ];
+  function makeSprites() {
+    sprites = KINDS.map((k) => {
+      const c = document.createElement('canvas'), n = c.width = c.height = Math.ceil(k.size * scale * dpr) + 4, g = c.getContext('2d');
+      const r = k.size * scale * dpr;
+      g.translate(n / 2, n / 2);
+      g.fillStyle = C[k.petal]; g.strokeStyle = C.ink; g.lineWidth = Math.max(1, r * 0.022);
+      for (let i = 0; i < k.petals; i++) {
+        g.save(); g.rotate(i / k.petals * Math.PI * 2); g.beginPath();
+        g.ellipse(0, -r * k.long * 0.56, r * k.wide, r * k.long * 0.44, 0, 0, 7); g.fill(); g.stroke(); g.restore();
+      }
+      g.fillStyle = C[k.middle]; g.beginPath(); g.arc(0, 0, r * k.eye, 0, 7); g.fill(); g.stroke();
+      return c;
+    });
+  }
+  function stamp(f, grown) {
+    const img = sprites[f[2]], d = img.width * grown;
+    ctx.save();
+    ctx.translate((ox + f[0] * scale) * dpr, (oy + f[1] * scale) * dpr); ctx.rotate(f[3]);
+    ctx.drawImage(img, -d / 2, -d / 2, d, d);
+    ctx.restore();
+  }
+  const bloom = (f) => {                                    // three stamps, each covering the last
+    let step = 0;
+    play(200, (t) => { const s = t === 1 ? 3 : t > 0.4 ? 2 : 1; if (s > step) { step = s; stamp(f, [0, 0.4, 0.75, 1][s]); } });
   };
 
-  addEventListener('guise-look', () => { readTheme(); redrawAll(); });
-  readTheme();
-  new ResizeObserver(resize).observe(paper);
-  resize();
+  // ======================= LAYOUT =======================
+  // World units are measured from the middle of the letter, so turning the screen changes nothing.
+  let W = 0, H = 0, scale = 1, dpr = 1, ox = 0, oy = 0;
+  function layout() {
+    const b = scene.getBoundingClientRect(); if (!b.width || !b.height) return;
+    W = b.width; H = b.height; dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    scale = Math.min(1.1, W / 700, H / 725);
+    ox = W / 2; oy = H > W ? H * 0.47 : H / 2 + 30 * scale;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const small = Math.min(1, W / 700, H / 700);
+    $('home').style.transform = small < 1 ? `scale(${small})` : '';
+    paint();
+  }
+  function paint() {
+    if (!W) return;
+    makeSprites();
+    const top = H > W ? H * 0.17 : H * 0.15, x = (k) => (W * k).toFixed(0), y = (k) => (top * k).toFixed(0);
+    $('hills').innerHTML = `<rect width="${W}" height="${top + 4}" fill="${C.sky}"/>` +
+      `<path fill="${C.hill2}" d="M0 ${y(.75)} Q${x(.2)} ${y(.1)} ${x(.45)} ${y(.7)} T${W} ${y(.45)} V${top + 5} H0 Z"/>` +
+      `<path fill="${C.hill}" d="M0 ${y(.95)} Q${x(.3)} ${y(.75)} ${x(.55)} ${y(.9)} T${W} ${y(.7)} V${top + 5} H0 Z"/>` +
+      `<path fill="${C.ground}" d="M0 ${top + 8} V${y(1.02)} Q${x(.5)} ${y(.86)} ${W} ${y(1.02)} V${top + 8} Z"/>`;
+    paintTrail(top);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (trail) for (const f of trail.flowers) stamp(f, 1);
+    placeAll();
+  }
+  function paintTrail(top) {
+    let seed = 7, grass = '';
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let i = 0; i < 46; i++) {
+      const gx = Math.round(rnd() * W), gy = Math.round(top * 1.25 + rnd() * (H - top * 1.4));
+      grass += `M${gx} ${gy}l-6 -12M${gx} ${gy}v-16M${gx} ${gy}l6 -12`;
+    }
+    const at = `transform="translate(${ox} ${oy}) scale(${scale})" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+    const all = trail ? trail.lines.map((l) => `<path d="${l.d}"/>`).join('') : '';
+    $('trail').innerHTML = `<path d="${grass}" fill="none" stroke="${C.grass}" stroke-width="3" stroke-linecap="round"/>` +
+      `<g id="path" ${at} stroke="${C.path}" stroke-width="${trail ? trail.width : 0}">${all}</g>` +
+      `<g id="letter" ${at} stroke="${C.letter}" stroke-width="78" opacity="0">${all}</g>`;
+    showRise(rise);
+  }
+
+  // ======================= WHO STANDS WHERE =======================
+  const spots = { bunny: [0, 0], friend: [0, 0], parcel: [0, 0], spark: [0, 0] };
+  function place(id, x, y, extra = '') {
+    spots[id] = [x, y, extra];
+    $(id).style.transform = `translate(${(ox + x * scale).toFixed(1)}px,${(oy + y * scale).toFixed(1)}px) scale(${scale.toFixed(3)}) ${extra}`;
+  }
+  function placeAll() { for (const id in spots) place(id, ...spots[id]); }
+  const show = (id, on) => { $(id).style.visibility = on ? 'visible' : 'hidden'; };
+  const carry = (x, y) => place('parcel', x + 2, y - 6, 'translate(-36px,-16px) scale(.62)');
+  const setBunny = (x, y) => { place('bunny', x, y); if (trail && !trail.given) carry(x, y); };
+  const mood = (name, on) => $('bunny').classList.toggle(name, on);
+
+  // The rising view at the end: 0 is on the ground, 1 is up high.
+  let rise = 0;
+  function showRise(t) {
+    rise = t;
+    world.style.transformOrigin = `${ox}px ${oy - 30 * scale}px`;
+    world.style.transform = t ? `scale(${(1 - 0.24 * t).toFixed(4)})` : '';
+    $('hills').style.opacity = 1 - t;
+    if ($('path')) { $('path').setAttribute('opacity', 1 - t); $('letter').setAttribute('opacity', t); }
+  }
+
+  // ======================= THE TRAIL =======================
+  let save = load(), trail = null, stage = 'home';
+  const measureLine = (d) => {                              // turn a letter stroke into points 4 units apart
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d);
+    const k = TUNE.letterSize / 100, long = p.getTotalLength(), n = Math.max(1, Math.round(long * k / 4)), pts = [];
+    for (let i = 0; i <= n; i++) { const q = p.getPointAtLength(long * i / n); pts.push([(q.x - 50) * k, (q.y - 50) * k - 30]); }
+    return { pts, step: long * k / n, length: long * k, d: 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') };
+  };
+  function makeTrail(job, old) {
+    trail = Object.assign({ stroke: 0, progress: 0, planted: -TUNE.flowerGap, strays: 0, flowers: [] }, old && old.id === job.id ? old : null);
+    trail.id = job.id; trail.job = job; trail.lines = LETTERS[job.letter].strokes.map(measureLine);
+    trail.stroke = clamp(trail.stroke, 0, trail.lines.length - 1);
+    trail.width = save.path; trail.on = false; trail.given = false; trail.finished = false;
+    const f = trail.flowers[trail.flowers.length - 1];
+    trail.lastSpot = f ? [f[0], f[1]] : null;
+    trail.bunnyAt = trail.flowers.length - 3;               // which flower the bunny stands on
+  }
+  function keepTrail() {
+    save.trail = trail && trail.flowers.length && !trail.finished ? { id: trail.id, stroke: trail.stroke, progress: trail.progress, planted: trail.planted, strays: trail.strays, flowers: trail.flowers } : null;
+    store();
+  }
+  function openTrail(job, old) {
+    makeTrail(job, old);
+    stage = 'trail'; scene.classList.add('trailing');
+    world.hidden = false; world.style.opacity = 1; $('home').hidden = true; $('again').hidden = true;
+    rise = 0;
+    const first = trail.lines[0].pts[0], lastLine = trail.lines[trail.lines.length - 1].pts, last = lastLine[lastLine.length - 1];
+    mood('perky', false); mood('sniff', false); look(null);
+    show('parcel', true); show('spark', false);
+    place('friend', last[0], last[1] + 114);
+    const f = trail.flowers[trail.bunnyAt]; setBunny(f ? f[0] : first[0], f ? f[1] : first[1] - 10);
+    paint();
+    if (trail.flowers.length) sparkle(false);
+  }
+
+  function sparkle(pulse) {
+    const l = trail.lines[trail.stroke], q = l.pts[Math.min(l.pts.length - 1, Math.round((trail.progress + 14) / l.step))];
+    place('spark', q[0], q[1]); show('spark', true);
+    if (pulse) play(700, (t) => { if (!trail.on) place('spark', q[0], q[1], `scale(${(1 + 0.45 * Math.sin(t * Math.PI * 2) ** 2).toFixed(3)})`); });
+  }
+
+  // Follow the pen. It only counts near where she has got to, so she can't skip ahead,
+  // and lines that go back over themselves work.
+  function follow(x, y, pressure) {
+    const l = trail.lines[trail.stroke], from = Math.max(0, Math.floor((trail.progress - 40) / l.step)), to = Math.min(l.pts.length - 1, Math.ceil((trail.progress + 60) / l.step));
+    let best = 1e9, at = from;
+    for (let i = from; i <= to; i++) { const d = Math.hypot(x - l.pts[i][0], y - l.pts[i][1]); if (d < best) { best = d; at = i; } }
+    let reach = trail.width / 2 + (trail.on ? 12 : 4) + (trail.progress < 1 ? 30 : 0);
+    if (at === to && to < l.pts.length - 1) reach = Math.min(reach, 60);
+    if (best > reach) { leave(); return; }
+    if (!trail.on) { trail.on = true; mood('sniff', false); show('spark', false); }
+    trail.progress = Math.max(trail.progress, at * l.step);
+    const n = Math.floor((trail.progress - trail.planted) / TUNE.flowerGap);
+    if (n > 0) {
+      const a = trail.lastSpot || [x, y], kind = pressure < TUNE.softBelow ? 0 : pressure > TUNE.firmAbove ? 2 : 1;
+      for (let i = 1; i <= n; i++) {
+        const f = [Math.round(a[0] + (x - a[0]) * i / n), Math.round(a[1] + (y - a[1]) * i / n), kind, Math.round(Math.random() * 60) / 10];
+        trail.flowers.push(f); bloom(f);
+      }
+      trail.planted += n * TUNE.flowerGap; trail.lastSpot = [x, y];
+      hopAlong();
+    }
+    if (trail.progress >= l.length - 18) endLine();
+  }
+  function leave() {
+    if (trail.on) { trail.on = false; trail.strays++; }
+    else if (stroke && stroke.offPath) return;
+    if (stroke) stroke.offPath = true;
+    mood('sniff', trail.flowers.length > 0); sparkle(true);
+  }
+  function endLine() {
+    if (trail.stroke < trail.lines.length - 1) {
+      trail.stroke++; trail.progress = 0; trail.planted = -TUNE.flowerGap; trail.lastSpot = null; trail.on = false; stroke = null; sparkle(true); keepTrail(); return;
+    }
+    trail.finished = true; stroke = null; stage = 'arriving';
+    // Quietly fit the path to her: narrower after two easy trails, wider after several strays.
+    if (trail.strays >= 3) { save.path = Math.min(TUNE.pathMax, save.path * 1.12); save.easy = 0; }
+    else if (trail.strays === 0 && ++save.easy >= 2) { save.path = Math.max(TUNE.pathMin, save.path * 0.94); save.easy = 0; }
+    save.drawn[trail.job.letter] = (Number(save.drawn[trail.job.letter]) || 0) + 1;
+    keepTrail(); look(null); mood('perky', true); hopAlong();
+  }
+
+  // ======================= THE BUNNY =======================
+  let hopping = false;
+  async function hopAlong() {
+    if (hopping) return;
+    hopping = true;
+    const t = trail;
+    for (;;) {
+      const last = t.flowers.length - 1, goal = t.finished ? last : last - 2;
+      if (goal < 0 || t.bunnyAt >= goal) break;
+      const lag = goal - t.bunnyAt;
+      t.bunnyAt = Math.min(goal, Math.max(0, t.bunnyAt) + (lag > 8 ? 4 : 2));
+      const [ax, ay] = spots.bunny, f = t.flowers[t.bunnyAt];
+      await play(230, (k) => setBunny(ax + (f[0] - ax) * k, ay + (f[1] - ay) * k - 20 * Math.sin(k * Math.PI)));
+    }
+    hopping = false;
+    if (t.finished && t === trail && stage === 'arriving') deliver();
+  }
+  let looking = '';
+  function look(p) {                                        // eyes toward the pen, ears up
+    let e = '';
+    if (p) { const dx = p[0] - spots.bunny[0], dy = p[1] - spots.bunny[1] + 64, d = Math.hypot(dx, dy) || 1; e = `translate(${Math.round(dx / d * 4)} ${Math.round(dy / d * 4)})`; }
+    if (e === looking) return;
+    looking = e; $('eyes').setAttribute('transform', e); mood('perky', !!p);
+  }
+
+  // ======================= THE END OF A DELIVERY =======================
+  async function deliver() {
+    stage = 'delivering';
+    const [bx, by] = spots.bunny, [fx, fy] = spots.friend, ax = fx - 128, ay = fy - 4;
+    await play(420, (t) => setBunny(bx + (ax - bx) * t, by + (ay - by) * t - 34 * Math.sin(t * Math.PI)));   // off the letter, beside the friend
+    trail.given = true;
+    await play(420, (t) => place('parcel', ax - 34 + (fx - 28 - ax) * t, ay - 16 + (fy + 20 - ay) * t - 40 * Math.sin(t * Math.PI), `scale(${(0.62 + 0.3 * t).toFixed(2)})`));
+    say(trail.job.thanks);
+    await play(1300, (t) => {
+      const s = Math.sin(t * Math.PI * 6), up = Math.abs(Math.sin(t * Math.PI * 4)) * 12;
+      $('friend-top').setAttribute('transform', `translate(0 ${(-up).toFixed(1)}) rotate(${(t === 1 ? 0 : s * 9).toFixed(1)} 0 -10)`);
+      $('friend-arm').style.transform = t === 1 ? '' : `rotate(${(s * 22).toFixed(0)}deg)`;
+    });
+    $('friend-top').removeAttribute('transform');
+    await pause(500);
+    world.style.willChange = 'transform';
+    await play(1500, (t) => showRise(t * t * (3 - 2 * t)));
+    world.style.willChange = '';
+    say('reveal', LETTERS[trail.job.letter].name);
+    await pause(900);
+    stage = 'revealed'; scene.classList.remove('trailing'); $('ring').style.visibility = 'hidden'; $('again').hidden = false;
+  }
+
+  // ======================= MOVING BETWEEN PLACES =======================
+  async function start() {
+    if (stage !== 'home') return;
+    stage = 'moving';
+    const job = DELIVERIES[0];
+    say(job.ask);
+    await play(260, (t) => { $('home-bunny').setAttribute('transform', `translate(0 ${(-18 * Math.sin(t * Math.PI)).toFixed(1)})`); });
+    await pause(1100);
+    await play(260, (t) => { $('home').style.opacity = 1 - t; });
+    openTrail(job, null);
+    world.style.opacity = 0;
+    await play(260, (t) => { world.style.opacity = t; });
+    // Mole waves hello once.
+    await play(900, (t) => { $('friend-arm').style.transform = t === 1 ? '' : `rotate(${(Math.sin(t * Math.PI * 4) * 24).toFixed(0)}deg)`; });
+  }
+  async function goHome() {
+    if (stage !== 'revealed') return;
+    stage = 'moving'; $('again').hidden = true;
+    if (synth) synth.cancel();
+    await play(260, (t) => { world.style.opacity = 1 - t; $('hills').style.opacity = t; });
+    trail = null; world.hidden = true; showRise(0);
+    $('home').hidden = false;
+    await play(260, (t) => { $('home').style.opacity = t; });
+    stage = 'home';
+  }
+  // Looks pressed at once, and a wobbly tap that slides off still counts.
+  function tap(el, act) {
+    el.addEventListener('pointerdown', (e) => { el.classList.add('pressed'); try { el.setPointerCapture(e.pointerId); } catch (_) {} });
+    el.addEventListener('pointerup', () => { if (el.classList.contains('pressed')) { el.classList.remove('pressed'); act(); } });
+    el.addEventListener('pointercancel', () => el.classList.remove('pressed'));
+    el.addEventListener('click', (e) => { if (e.detail === 0) act(); });
+  }
+  tap($('home'), start); tap($('again'), goHome);
+
+  // ======================= THE PEN =======================
+  const TEST = /[?&]test\b/.test(location.search);          // mouse testing: 1, 2, 3 = light, medium, firm
+  let testPressure = 0.5;
+  if (TEST) addEventListener('keydown', (e) => { const p = { 1: 0.2, 2: 0.48, 3: 0.8 }[e.key]; if (p) testPressure = p; });
+  const fingerDraws = false;                                // the grown-ups' corner will change this
+  let stroke = null, pressureWorks = false, hoverAt = null;
+
+  const spot = (e) => { const b = scene.getBoundingClientRect(); return [(e.clientX - b.left - ox) / scale, (e.clientY - b.top - oy) / scale]; };
+  function pressureOf(e) {
+    if (e.pointerType !== 'pen') return testPressure;
+    if (e.pressure > 0 && e.pressure !== 0.5) pressureWorks = true;   // exactly 0.5 is what a pen without pressure reports
+    return pressureWorks ? e.pressure : 0.48;               // no pressure: medium flowers
+  }
+  function feel(e) {
+    const s = stroke, raw = pressureOf(e), [x, y] = spot(e);
+    s.p += (raw - s.p) * (1 - Math.exp(-Math.max(0, e.timeStamp - s.time) / TUNE.smoothMs)); s.time = e.timeStamp;
+    const d = Math.hypot(x - s.x, y - s.y), n = Math.max(1, Math.ceil(d / 12)), ax = s.x, ay = s.y;
+    s.x = x; s.y = y; s.gone += d;
+    if (s.gone < TUNE.graze) return;
+    for (let i = 1; i <= n && stroke === s; i++) follow(ax + (x - ax) * i / n, ay + (y - ay) * i / n, s.p);
+  }
+  function showRing(e) {
+    hoverAt = e ? [e.clientX, e.clientY] : null;
+    soon('ring', () => {
+      const r = $('ring');
+      if (!hoverAt || stage !== 'trail') { r.style.visibility = 'hidden'; return; }
+      const b = scene.getBoundingClientRect();
+      r.style.transform = `translate(${hoverAt[0] - b.left}px,${hoverAt[1] - b.top}px)`; r.style.visibility = 'visible';
+    });
+  }
+  function lift() {
+    if (!stroke) return;
+    stroke = null;
+    if (stage !== 'trail') return;
+    if (trail.on) trail.on = false;
+    if (trail.flowers.length) sparkle(true);
+    keepTrail();
+  }
+  scene.addEventListener('pointerdown', (e) => {
+    if (stage !== 'trail') return;
+    e.preventDefault();
+    if (e.pointerType === 'touch' && !fingerDraws) return;
+    if (stroke) { if (e.pointerType === 'pen' && stroke.type !== 'pen') lift(); else return; }
+    try { scene.setPointerCapture(e.pointerId); } catch (_) {}
+    const [x, y] = spot(e);
+    stroke = { id: e.pointerId, type: e.pointerType, x, y, p: pressureOf(e) || 0.48, time: e.timeStamp, gone: 0, offPath: false };
+    look([x, y]); showRing(null);
+  });
+  scene.addEventListener('pointermove', (e) => {
+    if (stage !== 'trail' || (e.pointerType === 'touch' && !fingerDraws)) return;
+    if (stroke && e.pointerId === stroke.id) {
+      const all = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      for (const c of all.length ? all : [e]) if (stroke) feel(c);
+      if (stage === 'trail') look(spot(e));
+    } else if (!stroke && e.buttons === 0) { look(spot(e)); showRing(e); }
+  });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) scene.addEventListener(t, (e) => { if (stroke && e.pointerId === stroke.id) lift(); });
+  scene.addEventListener('pointerleave', (e) => { if (!stroke && e.pointerType !== 'touch') { showRing(null); if (stage === 'trail') look(null); } });
+
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { lift(); if (synth) synth.cancel(); } });
+  const stop = (e) => e.preventDefault();
+  for (const t of ['contextmenu', 'selectstart', 'dragstart', 'gesturestart']) document.addEventListener(t, stop);
+  for (const t of ['touchstart', 'touchmove']) scene.addEventListener(t, (e) => { if (stage === 'trail') e.preventDefault(); }, { passive: false });
+  document.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+
+  // ======================= OPENING =======================
+  addEventListener('guise-look', () => { readColors(); paint(); });
+  readColors();
+  new ResizeObserver(layout).observe(scene);
+  layout();
+  if (save.trail) openTrail(DELIVERIES.find((d) => d.id === save.trail.id), save.trail);
 })();
 </script>
 </body>
