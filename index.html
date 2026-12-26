@@ -51,6 +51,8 @@ h2 { font: var(--g-head-weight) 20px/1.2 var(--g-head); margin: 0 0 6px; }
 #panel { padding: 16px 20px; overflow: hidden; display: flex; flex-direction: column; gap: 16px; }
 #paper { position: relative; overflow: hidden; background: var(--g-paper); border: 1px solid var(--g-line); border-radius: 12px; cursor: crosshair; contain: strict; }
 #ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The picture sits over her ink, so its lines stay visible while she colors. */
+#picture { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; fill: none; stroke: var(--g-panel-ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 #ring { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border: 3px solid var(--g-accent); border-radius: 50%; pointer-events: none; visibility: hidden; }
 #tools { display: flex; flex-direction: column; gap: 12px; }
 #tools button { font: 600 18px/1.2 var(--g-body); min-height: 112px; padding: 8px; }
@@ -103,8 +105,9 @@ h2 { font: var(--g-head-weight) 20px/1.2 var(--g-head); margin: 0 0 6px; }
       <div class="check" id="c-palm"><i></i><div><b>Palm</b><span>Rest a hand on the paper</span></div></div>
     </section>
   </div>
-  <div id="paper"><canvas id="ink"></canvas><div id="ring"></div></div>
+  <div id="paper"><canvas id="ink"></canvas><svg id="picture" viewBox="-350 -350 700 700" aria-hidden="true"></svg><div id="ring"></div></div>
   <div id="tools">
+    <button class="g-tool" id="next">Next picture</button>
     <button class="g-tool" id="clear">Clear paper</button>
     <button class="g-tool" id="reset">Reset readings</button>
     <button class="g-tool" id="finger" aria-pressed="false">Finger drawing: off</button>
@@ -116,6 +119,33 @@ h2 { font: var(--g-head-weight) 20px/1.2 var(--g-head); margin: 0 0 6px; }
   'use strict';
   const $ = (id) => document.getElementById(id);
   const paper = $('paper'), canvas = $('ink'), ring = $('ring'), ctx = canvas.getContext('2d');
+
+  // ---- Pictures to follow or color. Drawn around the middle, 700 across. '' is blank paper. ----
+  // One side of a wavy road, always the same distance from its middle.
+  const roadEdge = (side) => {
+    let d = '';
+    for (let x = -270; x <= 270; x += 10) {
+      const a = x / 270 * Math.PI, y = 100 * Math.sin(a), slope = 100 * Math.PI / 270 * Math.cos(a), n = Math.hypot(1, slope);
+      d += (d ? 'L' : 'M') + (x - side * slope / n).toFixed(1) + ' ' + (y + side / n).toFixed(1);
+    }
+    return `<path d="${d}"/>`;
+  };
+  const PICTURES = [
+    '',
+    // A road to follow, from the dot to the ring
+    roadEdge(-60) + roadEdge(60) +
+    '<circle cx="-225" cy="-50" r="16" style="fill:var(--g-panel-ink)"/><circle cx="225" cy="50" r="20"/>',
+    // A balloon
+    '<path d="M0 110 C-150 40 -200 -60 -200 -140 A200 190 0 0 1 200 -140 C200 -60 150 40 0 110 Z"/>' +
+    '<path d="M0 110 L-28 150 H28 Z M0 150 C-60 210 60 260 0 335"/><path d="M-130 -170 Q-115 -240 -60 -265"/>',
+    // A flower
+    '<path d="M0 -190 m-75 0 a75 75 0 0 1 150 0 a75 75 0 0 1 75 130 a75 75 0 0 1 -75 130 a75 75 0 0 1 -150 0 a75 75 0 0 1 -75 -130 a75 75 0 0 1 75 -130 Z"/>' +
+    '<circle cx="0" cy="-60" r="70"/><path d="M0 145 V335 M0 290 C-50 190 -140 190 -180 210 C-150 290 -70 320 0 290 M0 290 C50 190 140 190 180 210 C150 290 70 320 0 290"/>',
+    // A fish
+    '<path d="M-310 0 C-210 -200 60 -210 180 0 C60 210 -210 200 -310 0 Z M180 0 L320 -130 Q280 0 320 130 Z"/>' +
+    '<circle cx="-195" cy="-40" r="16" style="fill:var(--g-panel-ink)"/><path d="M-110 -125 Q-50 0 -110 125 M10 -60 Q60 0 10 60"/>'
+  ];
+  let picture = 0;
 
   // ---- Settings to tune after trying the real pen ----
   const LIGHT_BELOW = 0.30, FIRM_ABOVE = 0.55;   // where soft, medium and firm meet
@@ -205,9 +235,10 @@ h2 { font: var(--g-head-weight) 20px/1.2 var(--g-head); margin: 0 0 6px; }
     const d = Math.min(window.devicePixelRatio || 1, 1.25);
     canvas.width = Math.round(W * d); canvas.height = Math.round(H * d);
     // Shrink the drawing only if it would no longer fit.
-    let mx = 0, my = 0;
+    let mx = picture ? 350 : 0, my = mx;
     for (const s of strokes) for (const p of s.points) { mx = Math.max(mx, Math.abs(p.x)); my = Math.max(my, Math.abs(p.y)); }
     scale = Math.min(1, W / (2 * mx + WIDTH_MAX), H / (2 * my + WIDTH_MAX));
+    const pic = $('picture'); pic.style.width = pic.style.height = 700 * scale + 'px';
     redrawAll();
   }
 
@@ -334,6 +365,8 @@ h2 { font: var(--g-head-weight) 20px/1.2 var(--g-head); margin: 0 0 6px; }
   $('tools').addEventListener('click', (e) => { if (blocked) { blocked = false; e.stopPropagation(); e.preventDefault(); } }, true);
 
   // ---- Buttons ----
+  // A new picture comes on a clean sheet. The readings carry on.
+  $('next').onclick = () => { picture = (picture + 1) % PICTURES.length; $('picture').innerHTML = PICTURES[picture]; $('clear').onclick(); };
   $('clear').onclick = () => { live = null; strokes = []; resize(); };
   $('reset').onclick = () => { R = fresh(); pressureIsReal = false; showReadings(); };
   $('finger').onclick = () => {
