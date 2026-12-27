@@ -911,7 +911,7 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     }
     // Trees, bushes and wildflowers in the margins, where nothing is ever placed or drawn.
     const wide = W > H, decor = (wide ? [['tree', 0.055, 0.5], ['bush', 0.09, 0.9], ['tree', 0.94, 0.97], ['bush', 0.86, 0.3], ['bloom-0', 0.045, 0.66], ['bloom-1', 0.1, 0.7], ['bloom-2', 0.15, 0.955], ['bloom-1', 0.88, 0.87], ['bloom-0', 0.84, 0.95], ['bloom-2', 0.06, 0.27]]
-      : [['tree', 0.12, 0.955], ['bush', 0.88, 0.95], ['tree', 0.78, 0.93], ['bloom-0', 0.3, 0.95], ['bloom-1', 0.42, 0.975], ['bloom-2', 0.6, 0.96], ['bloom-1', 0.08, 0.27], ['bloom-0', 0.9, 0.25]])
+      : [['tree', 0.12, 0.955], ['bush', 0.88, 0.95], ['tree', 0.78, 0.93], ['bloom-0', 0.3, 0.95], ['bloom-1', 0.42, 0.975], ['bloom-2', 0.6, 0.96], ['bloom-1', 0.08, 0.215], ['bloom-0', 0.93, 0.21]])
       .map(([id, dx, dy]) => `<use href="#${id}" x="${(W * dx).toFixed(0)}" y="${(H * dy).toFixed(0)}"/>`).join('');
     const at = `transform="translate(${ox} ${oy}) scale(${scale})" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
     const all = trail ? trail.lines.map((l) => `<path d="${l.d}"/>`).join('') : '';
@@ -1229,7 +1229,7 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
       if (m.spot !== null) list.push(item('new-house', ...VILLAGE.spots[m.spot], houseArt(m.friend, m)));
       if (!m.path.length && m.door === null && stage !== 'moving') for (const i of freeSpots()) if (i !== m.spot) {
         const [x, y] = VILLAGE.spots[i];
-        list.push(item('spot-' + i, x, y, `<ellipse cx="0" cy="0" rx="78" ry="24" fill="${C.path}"/><path class="none" stroke="${C.letter}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 11" d="M-52 0 V-64 L-68 -58 Q-34 -122 0 -124 Q34 -122 68 -58 L52 -64 V0 Z"/>`));
+        list.push(item('spot-' + i, x, y, `<ellipse cx="0" cy="0" rx="78" ry="24" fill="${C.path}"/><path class="none" stroke="${C.letter}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 11" d="M-54 -58V0H54V-58M-71 -60C-54 -77 -28 -118 0 -120C28 -118 54 -77 71 -60Q0 -48 -71 -60Z"/>`));
       }
       if (m.door !== null) {                                // stepping stones hint at the way to the new door
         const [sx, sy] = VILLAGE.start, [x, y] = inkJob().to;
