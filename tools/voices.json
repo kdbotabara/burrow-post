@@ -250,5 +250,59 @@
   "heard": "It's the letter M.",
   "match": 1.0,
   "seconds": 1.41
+ },
+ "build": {
+  "hash": "31c336648dbb",
+  "heard": "We can build something new. Which one do you like?",
+  "match": 1.0,
+  "seconds": 3.47
+ },
+ "build-spot": {
+  "hash": "5e0ad3b03887",
+  "heard": "Good choice. Where should we put it?",
+  "match": 1.0,
+  "seconds": 2.38
+ },
+ "build-road": {
+  "hash": "dda1d62d5956",
+  "heard": "Now it needs a road. You can draw it to any door.",
+  "match": 1.0,
+  "seconds": 3.18
+ },
+ "built-bakery": {
+  "hash": "b1cbb495f0d6",
+  "heard": "Fresh warm buns, I am so hungry.",
+  "match": 1.0,
+  "seconds": 2.67
+ },
+ "built-swing": {
+  "hash": "a57568a7c476",
+  "heard": "A swing, watch me fly up high.",
+  "match": 1.0,
+  "seconds": 2.24
+ },
+ "built-hammock": {
+  "hash": "8965de2adbad",
+  "heard": "It's a hammock, just right for a nap.",
+  "match": 0.88,
+  "seconds": 3.57
+ },
+ "built-fountain": {
+  "hash": "95346af2c5d1",
+  "heard": "I love this fountain. This splash splash splash.",
+  "match": 0.93,
+  "seconds": 3.24
+ },
+ "built-library": {
+  "hash": "aeb5eb18dd8c",
+  "heard": "So many books. I want to read them all.",
+  "match": 1.0,
+  "seconds": 3.64
+ },
+ "built-bandstand": {
+  "hash": "d42226592259",
+  "heard": "Music time. Come and dance with me.",
+  "match": 1.0,
+  "seconds": 2.59
  }
 }

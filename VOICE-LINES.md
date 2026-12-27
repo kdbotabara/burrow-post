@@ -8,7 +8,7 @@ The clips in the game now are computer-made stand-ins. To replace one, record it
 
 Small, bright and quick. Runs the meadow's first post office and is very proud of it. Excited by everything, sometimes a little out of breath. Talks to the player as a partner who is truly needed, never as a teacher.
 
-*Stand-in voice: Kokoro "Heart", 19 lines.*
+*Stand-in voice: Kokoro "Heart", 24 lines.*
 
 | ID | Line | When it is heard | How to say it |
 |---|---|---|---|
@@ -31,12 +31,17 @@ Small, bright and quick. Runs the meadow's first post office and is very proud o
 | `letter-t` | **This is the letter T!** | Right after the "reveal" line, for the letter T. Later: say the letter sound first, then this. | Delighted. The letter name is slow and very clear. |
 | `letter-n` | **It's the letter N!** | Right after the "reveal" line, for the letter n. Later: say the letter sound first, then this. | Delighted. The letter name is slow and very clear. |
 | `letter-m` | **It's the letter M!** | Right after the "reveal" line, for the letter m. Later: say the letter sound first, then this. | Delighted. The letter name is slow and very clear. |
+| `build` | **We can build something new! Which one do you like?** | After a later delivery. Three pictures of buildings appear, and she taps one. | Thrilled and generous. There is no wrong choice. |
+| `build-spot` | **Good choice! Where should we put it?** | She has chosen a building. Places for it appear in the village. | Impressed. "Where" is a real question. |
+| `build-road` | **Now it needs a road! You can draw it to any door!** | The building stands. She draws a road from it to any door she likes. | Eager, like handing over the best job. |
+| `built-bakery` | **Fresh, warm buns! I am so hungry!** | The road to the bakery is done. Again whenever she taps it. | Breathes in the smell first. Long, happy "warm". |
+| `built-bandstand` | **Music time! Come and dance with me!** | The road to the bandstand is done. Again whenever she taps it. | Can hardly stand still. |
 
 ## Mole
 
 Soft, round and unhurried. Shy, polite and easily touched, because he is not used to getting mail. Thinks before he speaks, then means every word.
 
-*Stand-in voice: Kokoro "Fable", 14 lines.*
+*Stand-in voice: Kokoro "Fable", 16 lines.*
 
 | ID | Line | When it is heard | How to say it |
 |---|---|---|---|
@@ -54,12 +59,14 @@ Soft, round and unhurried. Shy, polite and easily touched, because he is not use
 | `garden-mole` | **Where should my garden go?** | Garden places appear in the village. She taps one. | He truly wants her opinion. |
 | `garden-done-mole` | **Oh, what a lovely spot!** | She has chosen, and the garden pops up. | Charmed. Weight on "lovely". |
 | `road-done-frog` | **Frog! Come in, come in!** | Frog has hopped along the new road to Mole's house. | Surprised and overjoyed. His first ever visitor. |
+| `built-hammock` | **A hammock! Just right for a nap.** | The road to the hammock is done. Again whenever she taps it. | Already sleepy by the last word. |
+| `built-library` | **So many books! I want to read them all.** | The road to the library is done. Again whenever she taps it. | Hushed wonder, as in a real library. |
 
 ## Frog
 
 Big, bouncy and a little dramatic. Treats every day as opening night. Under the show he is kind, and he is truly fond of Mole. Funny, but never mean or loud.
 
-*Stand-in voice: Kokoro "Puck", 9 lines.*
+*Stand-in voice: Kokoro "Puck", 11 lines.*
 
 | ID | Line | When it is heard | How to say it |
 |---|---|---|---|
@@ -72,6 +79,8 @@ Big, bouncy and a little dramatic. Treats every day as opening night. Under the 
 | `thanks-frog-2` | **Lily pads! This is the best day of my life!** | Frog gets the lily pads, and he dances. They appear on his pond. | Overcome. He says this about most days. |
 | `thanks-frog-more` | **For me? How splendid! Thank you!** | Frog gets any later parcel, and he dances. | Pretends to be surprised, very badly. |
 | `hello-frog` | **Well, hello there!** | She taps his house, or taps Frog or his mailbox when he has no mail waiting. | As if greeting a fan. |
+| `built-swing` | **A swing! Watch me fly up high!** | The road to the swing is done. Again whenever she taps it. | Showing off, and truly having fun. |
+| `built-fountain` | **I love this fountain! Splash, splash, splash!** | The road to the fountain is done. Again whenever she taps it. | Playing with the splashes, each one bigger. |
 
 ## Still needed from a person
 
