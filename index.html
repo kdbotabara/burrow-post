@@ -1323,17 +1323,58 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     if (act.prop === 'seat') hidePart(kind + '-seat', false);
     place(lane.who, x, y, BIG);
   }
-  // The way with the fewest of her roads. With no road, they simply cross the grass.
-  function route(from, to) {
-    const links = [...Object.keys(save.village).map((f) => ({ a: 'burrow', b: f, path: save.village[f].path })), ...save.roads.map((q) => ({ a: q.from, b: q.to, path: q.path }))];
-    const came = { [from]: [] }, line = [from];
-    while (line.length && !came[to]) {
-      const at = line.shift();
-      for (const l of links) for (const [a, b] of [[l.a, l.b], [l.b, l.a]]) if (a === at && !came[b]) {
-        const pts = flat(l.path); came[b] = [...came[at], ...(a === l.a ? pts : pts.reverse())]; line.push(b);
-      }
+  // All her roads are one network: a dot every 10 units, joined to every dot close by. So roads meet wherever they cross or touch.
+  let net = null, netKey = '';
+  const NEAR = 20;                                          // about the width of a road
+  function network() {
+    const lines = [...Object.values(save.village), ...save.roads].map((q) => q.path), key = lines.map((l) => l.map((k) => k.length)).join('|');
+    if (net && key === netKey) return net;
+    const dots = [], cells = new Map(), cell = (x, y) => Math.floor(x / NEAR) + ',' + Math.floor(y / NEAR);
+    const near = (x, y) => {
+      const out = [];
+      for (const dx of [-NEAR, 0, NEAR]) for (const dy of [-NEAR, 0, NEAR]) for (const i of cells.get(cell(x + dx, y + dy)) || []) if (Math.hypot(dots[i].x - x, dots[i].y - y) <= NEAR) out.push(i);
+      return out;
+    };
+    for (const l of lines) {
+      let last = -1;
+      const dot = (x, y) => {
+        const i = dots.length, d = { x, y, links: [] }, old = near(x, y); dots.push(d);
+        if (last >= 0 && !old.includes(last)) old.push(last);
+        for (const k of old) { const far = Math.hypot(dots[k].x - x, dots[k].y - y); d.links.push([k, far]); dots[k].links.push([i, far]); }
+        const c = cell(x, y); if (cells.has(c)) cells.get(c).push(i); else cells.set(c, [i]);
+        last = i;
+      };
+      flat(l).forEach(([x, y], i, pts) => {
+        if (!i) { dot(x, y); return; }
+        const [ax, ay] = pts[i - 1], n = Math.ceil(Math.hypot(x - ax, y - ay) / 10);
+        for (let k = 1; k <= n; k++) dot(ax + (x - ax) * k / n, ay + (y - ay) * k / n);
+      });
     }
-    return came[to] && came[to].length ? came[to] : [door(from), door(to)];
+    netKey = key;
+    return net = { dots, near };
+  }
+  // The shortest way along her roads. Only a place no road reaches is walked to over the grass, from the nearest bit of road.
+  function route(from, to) {
+    const { dots, near } = network(), a = door(from), b = door(to), grass = (p, d) => 4 * Math.hypot(d.x - p[0], d.y - p[1]);
+    for (const strict of [true, false]) {
+      const cost = dots.map((d) => strict ? Infinity : grass(a, d)), came = dots.map(() => -1), done = dots.map(() => -1), ends = new Set(near(...b));
+      for (const i of near(...a)) cost[i] = 0;
+      let best = Infinity, last = -1;
+      const line = [];                                      // waiting dots in rows by cost, 10 units to a row, cheapest row first
+      const wait = (i) => { const row = Math.floor(cost[i] / 10); (line[row] = line[row] || []).push(i); };
+      cost.forEach((c, i) => { if (c < Infinity) wait(i); });
+      for (let row = 0; row < line.length && row * 10 < best; row++) for (let q = 0; line[row] && q < line[row].length; q++) {
+        const at = line[row][q]; if (done[at] === cost[at]) continue;
+        done[at] = cost[at];
+        const total = ends.has(at) ? cost[at] : strict ? Infinity : cost[at] + grass(b, dots[at]);
+        if (total < best) { best = total; last = at; }
+        for (const [k, far] of dots[at].links) if (cost[at] + far < cost[k]) { cost[k] = cost[at] + far; came[k] = at; wait(k); }
+      }
+      if (last < 0 || (!strict && best >= grass(a, { x: b[0], y: b[1] }))) continue;
+      const way = [b]; for (let i = last; i >= 0; i = came[i]) way.push([dots[i].x, dots[i].y]);
+      return [...way, a].reverse();
+    }
+    return [a, b];
   }
 
   // ----- The grown-ups' corner: press and hold for 3 seconds -----
