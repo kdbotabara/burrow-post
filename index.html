@@ -69,9 +69,10 @@ button:focus-visible { outline: 4px solid var(--g-art-pop); }
 #choices button.pressed { transform: translateY(3px) scale(.95); }
 #gear { right: 10px; top: 10px; width: 64px; height: 64px; display: grid; place-items: center; opacity: .55; }
 #gear-note { right: 80px; top: 22px; padding: 8px 14px; font-size: 18px; }
-#corner { left: 50%; top: 50%; width: 460px; transform: translate(-50%, -50%); padding: 20px; display: grid; gap: 12px; }
+#corner { left: 50%; top: 50%; width: 540px; transform: translate(-50%, -50%); padding: 20px; display: grid; gap: 12px; }
 #corner h2 { margin: 0; font-size: 24px; } #corner p { margin: 0; }
 #corner button { min-height: 76px; padding: 8px 16px; text-align: left; } #corner button b { display: block; font-size: 20px; } #corner button span { font-size: 16px; }
+#corner .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; } #corner .row button { text-align: center; }
 #corner #close { text-align: center; }
 #corner button.pressed { transform: translateY(2px); }
 #village .pressed { transform: translateY(4px); }
@@ -82,39 +83,19 @@ button:focus-visible { outline: 4px solid var(--g-art-pop); }
 .line { stroke: var(--g-art-ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .ink { fill: var(--g-art-ink); } .pop { fill: var(--g-art-pop); } .pop2 { fill: var(--g-art-pop2); } .none { fill: none; }
 .ears, .head { transform-origin: 0 -58px; }
-.ears .l { transform: rotate(-24deg); transform-origin: -9px -78px; }
-.ears .r { transform: rotate(30deg); transform-origin: 9px -78px; }
-.perky .ears .l { transform: rotate(-5deg); }
-.perky .ears .r { transform: rotate(5deg); }
+.ears .l { transform: rotate(-16deg); transform-origin: -9px -78px; }
+.ears .r { transform: rotate(20deg); transform-origin: 9px -78px; }
+.perky .ears .l { transform: none; }
+.perky .ears .r { transform: none; }
 .lid { display: var(--lid, none); } .eye { display: var(--eye, inline); } .asleep { --lid: inline; --eye: none; }
-.arms { visibility: hidden; } .holding .arms { visibility: visible; }
+.arms { visibility: hidden; } .holding .arms { visibility: visible; } .holding .rest { visibility: hidden; }
+.baking > * { opacity: 0 !important; }
 .sniff .head { transform: translate(0, 16px) rotate(14deg); }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="art">
   <g id="star"><path fill="var(--g-art-light)" stroke="var(--g-art-ink)" stroke-width="2.5" stroke-linejoin="round" d="M0 -26 L7 -7 L26 0 L7 7 L0 26 L-7 7 L-26 0 L-7 -7 Z"/></g>
-  <g id="mole-face">
-    <ellipse class="mole line" cx="0" cy="-52" rx="34" ry="32"/>
-    <path class="none line" d="M-20 -60 q5 -6 10 0 M10 -60 q5 -6 10 0"/>
-    <ellipse class="fur" cx="0" cy="-42" rx="17" ry="12"/><circle class="pop2" cx="0" cy="-48" r="8"/>
-    <path class="none line" d="M-7 -37 q7 7 14 0"/>
-  </g>
-  <g id="frog-face">
-    <circle class="frog line" cx="-18" cy="-74" r="13"/><circle class="frog line" cx="18" cy="-74" r="13"/>
-    <ellipse class="frog line" cx="0" cy="-52" rx="37" ry="25"/>
-    <circle class="fur" cx="-18" cy="-75" r="8"/><circle class="fur" cx="18" cy="-75" r="8"/><g class="eye"><circle class="ink" cx="-17" cy="-74" r="4"/><circle class="ink" cx="19" cy="-74" r="4"/></g><path class="none line lid" d="M-24 -74 q6 5 12 0 M12 -74 q6 5 12 0"/>
-    <path class="none line" d="M-22 -48 Q0 -30 22 -48"/>
-  </g>
-  <g id="frog-body">
-    <ellipse class="frog line" cx="-27" cy="-9" rx="17" ry="9"/><ellipse class="frog line" cx="27" cy="-9" rx="17" ry="9"/>
-    <ellipse class="frog line" cx="0" cy="-22" rx="27" ry="21"/><ellipse class="fur" cx="0" cy="-18" rx="16" ry="14"/><use href="#frog-face"/>
-  </g>
-  <g id="frog-base"><ellipse class="water line" cx="0" cy="-2" rx="62" ry="17"/></g>
-  <g id="frog-stand"><use href="#frog-body"/></g>
-  <g id="frog-walk"><use href="#frog-body"/><path class="none line" d="M46 -30 V-38 H64 V-30"/><rect class="pop line" x="34" y="-30" width="42" height="29" rx="5"/><path class="none line" d="M43 -30 V-1 M67 -30 V-1"/></g>
-  <g id="mole-base"><ellipse class="soil line" cx="0" cy="-2" rx="58" ry="17"/></g>
-  <g id="mole-body"><path class="mole line" d="M-34 -4 V-52 H34 V-4 Z"/><use href="#mole-face"/><path class="none line" style="stroke-width:17" d="M-31 -28 L-44 -12"/><path class="none" stroke="var(--m-mole)" stroke-width="11" stroke-linecap="round" d="M-31 -28 L-44 -12"/></g>
   <g id="item-box"><rect class="pop line" x="-27" y="-46" width="54" height="46" rx="5"/><path class="none line" d="M0 -46 V0"/></g>
   <g id="item-bricks"><path class="pop2 line" d="M-30 -22 H30 V0 H-30 Z M-22 -44 H22 V-22 H-22 Z"/><path class="none line" d="M0 -22 V0 M-30 -11 H30 M0 -44 V-33 M-22 -33 H22"/></g>
   <g id="item-seeds"><path class="fur line" d="M-23 -50 H23 V0 H-23 Z"/><path class="pop2 line" d="M-23 -50 H23 V-39 H-23 Z"/></g>
@@ -132,7 +113,7 @@ button:focus-visible { outline: 4px solid var(--g-art-pop); }
     <path class="soil line" d="M-38 0 V-34 A12 12 0 0 1 -14 -34 V0 Z"/></g>
   <g id="hammock"><path class="none line" style="stroke-width:9" d="M-66 0 V-62 M66 0 V-62"/><path class="pop2 line" d="M-66 -50 Q0 8 66 -50 Q0 -14 -66 -50 Z"/><circle class="leaf line" cx="-66" cy="-70" r="17"/><circle class="leaf line" cx="66" cy="-70" r="17"/></g>
   <g id="seat"><path class="none line" d="M-22 0 V126 M22 0 V126"/><rect class="pop2 line" x="-26" y="124" width="52" height="9" rx="3"/></g>
-  <g id="swing"><path class="none line" style="stroke-width:9" d="M-60 0 L-44 -140 H44 L60 0"/><path class="none" stroke="var(--g-art-pop)" stroke-width="4" stroke-linecap="round" d="M-60 0 L-44 -140 H44 L60 0"/><g class="seat"><use href="#seat" y="-140"/></g></g>
+  <g id="swing"><path class="none line" style="stroke-width:9" d="M-60 0 L-44 -140 H44 L60 0"/><path class="none" stroke="var(--g-art-pop)" stroke-width="4" stroke-linecap="round" d="M-60 0 L-44 -140 H44 L60 0"/><use href="#seat" y="-140"/></g>
   <g id="fountain"><ellipse class="fur line" cx="0" cy="-10" rx="54" ry="19"/><ellipse class="water line" cx="0" cy="-15" rx="44" ry="13"/><path class="fur line" d="M-7 -14 V-46 H7 V-14 Z"/><path class="fur line" d="M-26 -54 H26 Q20 -40 0 -40 Q-20 -40 -26 -54 Z"/>
     <path class="none" stroke="var(--m-water)" stroke-width="6" stroke-linecap="round" d="M0 -56 V-78 M0 -76 Q-20 -84 -28 -58 M0 -76 Q20 -84 28 -58"/></g>
   <g id="library"><path class="fur line" d="M-44 0 V-70 H44 V0 Z"/><path class="pop2 line" d="M-54 -68 L0 -100 L54 -68 Z"/><path class="none line" d="M-36 -36 H8 M-36 -10 H8"/>
@@ -145,33 +126,6 @@ button:focus-visible { outline: 4px solid var(--g-art-pop); }
   <g id="prop-drops"><path class="water line" d="M-24 0 q-7 11 0 14 q7 -3 0 -14 Z M0 -14 q-7 11 0 14 q7 -3 0 -14 Z M24 0 q-7 11 0 14 q7 -3 0 -14 Z"/></g>
   <g id="prop-note"><path class="none line" d="M0 0 V-28 L18 -33 V-5"/><ellipse class="pop line" cx="-5" cy="0" rx="7" ry="5"/><ellipse class="pop line" cx="13" cy="-5" rx="7" ry="5"/></g>
   <g id="prop-seat"><use href="#seat"/></g>
-  <g id="bunny-body">
-    <ellipse class="fur line" cx="-13" cy="-4" rx="13" ry="7"/><ellipse class="fur line" cx="13" cy="-4" rx="13" ry="7"/>
-    <ellipse class="fur line" cx="0" cy="-27" rx="24" ry="25"/>
-    <path class="none line" d="M-19 -42 L17 -14"/>
-    <rect class="pop2 line" x="6" y="-24" width="26" height="19" rx="4"/><path class="none line" d="M7 -22 L19 -13 L31 -22"/>
-  </g>
-  <g id="burrow">
-    <path class="soil line" d="M-170 0 C-170 -150 -90 -215 0 -215 S170 -150 170 0 Z"/>
-    <path class="ink" d="M-62 0 V-78 A62 62 0 0 1 62 -78 V0 Z"/>
-    <path class="pop line" d="M-50 0 V-76 A50 50 0 0 1 50 -76 V0 Z"/>
-    <circle class="ink" cx="32" cy="-56" r="6"/><path class="line" d="M-20 -84 H20" stroke-width="7"/>
-    <rect class="fur line" x="-36" y="-186" width="72" height="42" rx="5"/><path class="none line" d="M-34 -184 L0 -160 L34 -184"/>
-  </g>
-  <g id="mole-stand">
-    <ellipse class="soil line" cx="0" cy="-2" rx="50" ry="14"/><path class="mole line" d="M-34 -4 V-52 H34 V-4 Z"/><use href="#mole-face"/>
-    <path class="none line" style="stroke-width:17" d="M-31 -28 L-44 -12 M31 -28 L44 -12"/><path class="none" stroke="var(--m-mole)" stroke-width="11" stroke-linecap="round" d="M-31 -28 L-44 -12 M31 -28 L44 -12"/>
-  </g>
-  <g id="mole-walk">
-    <ellipse class="mole line" cx="-14" cy="-5" rx="14" ry="7"/><ellipse class="mole line" cx="14" cy="-5" rx="14" ry="7"/>
-    <path class="mole line" d="M-34 -10 V-52 H34 V-10 Q0 -2 -34 -10 Z"/><use href="#mole-face"/>
-    <path class="none line" d="M46 -30 V-38 H64 V-30"/><rect class="pop2 line" x="34" y="-30" width="42" height="29" rx="5"/><path class="none line" d="M43 -30 V-1 M67 -30 V-1"/>
-  </g>
-  <g id="cottage">
-    <path class="fur line" d="M-52 0 V-64 H52 V0 Z"/><path class="soil line" d="M-68 -58 Q-34 -122 0 -124 Q34 -122 68 -58 Q0 -72 -68 -58 Z"/>
-    <circle class="pop line" cx="0" cy="-88" r="10"/>
-    <rect class="pop line" x="-45" y="-46" width="20" height="20" rx="3"/><path class="none line" d="M-35 -46 V-26"/><rect class="pop line" x="25" y="-46" width="20" height="20" rx="3"/><path class="none line" d="M35 -46 V-26"/>
-  </g>
 </defs></svg>
 
 <main id="scene">
@@ -184,13 +138,11 @@ button:focus-visible { outline: 4px solid var(--g-art-pop); }
     <svg id="spark" aria-hidden="true"><path fill="var(--g-art-light)" stroke="var(--g-art-ink)" stroke-width="2" stroke-linejoin="round" d="M0 -26 L7 -7 L26 0 L7 7 L0 26 L-7 7 L-26 0 L-7 -7 Z"/></svg>
     <svg id="friend" class="who" aria-hidden="true"></svg>
     <svg id="bunny" class="who" aria-hidden="true">
-      <use href="#bunny-body"/>
-      <g class="arms"><path class="none line" style="stroke-width:13" d="M-21 -36 L-36 -80 L-24 -134 M21 -36 L36 -80 L24 -134"/><path class="none" stroke="var(--g-art-card)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-21 -36 L-36 -80 L-24 -134 M21 -36 L36 -80 L24 -134"/></g>
+      <use href="#b-body"/><use class="rest" href="#b-arm"/><use class="arms" href="#b-arms"/>
       <g class="head">
-        <g class="ears"><ellipse class="fur line l" cx="-10" cy="-102" rx="8" ry="25"/><ellipse class="fur line r" cx="10" cy="-102" rx="8" ry="25"/></g>
-        <ellipse class="fur line" cx="0" cy="-64" rx="25" ry="21"/>
-        <path class="none line lid" d="M-14 -67 q5 5 10 0 M4 -67 q5 5 10 0"/><g id="eyes" class="eye"><circle class="ink" cx="-9" cy="-67" r="3.6"/><circle class="ink" cx="9" cy="-67" r="3.6"/></g>
-        <path class="pop2" d="M-5 -60 H5 L0 -54 Z"/>
+        <g class="ears"><g class="l"><use href="#b-ear-l"/></g><g class="r"><use href="#b-ear-r"/></g></g>
+        <use href="#b-head"/><path class="none line lid" d="M-15 -66 q5 5 10 0 M5 -66 q5 5 10 0"/>
+        <g id="eyes" class="eye"><circle class="ink" cx="-9.7" cy="-65" r="3.5"/><circle class="ink" cx="9.7" cy="-65" r="3.5"/><circle class="fur" cx="-8.5" cy="-66.4" r="1.2"/><circle class="fur" cx="10.9" cy="-66.4" r="1.2"/></g>
       </g>
     </svg>
     <svg id="mover" class="who" aria-hidden="true"></svg>
@@ -528,6 +480,91 @@ const TUNE = {
   lifeSleeps: 180000,                         // ms without a touch before the village goes still, to rest the screen
   graze: 6                                    // pen touches shorter than this are ignored
 };
+// ======================= THE ART =======================
+// Every picture is a function of a palette, so one set of drawings serves all looks and themes. s = a filled shape, l = a thin line,
+// t = a thick stroke with body, z = drawn at another size. Characters stand on 0,0. Items, props and buildings are in <defs> above.
+const LOOKS = {
+  paper: { name: 'Cut paper', about: 'Layered paper with soft shadows', p: { sky: '#9fd3dc', sun: '#ffd166', far: '#5fa8a0', mid: '#6fb67d', ground: '#8cc66d', path: '#f6dfa6', soil: '#8a5a3c', roof: '#d1495b', wall: '#fff3dc', door: '#edae49', win: '#ffd97a', bunny: '#fff8ec', pink: '#f7a6a0', cap: '#2f6690', bag: '#d1495b', mole: '#6d5a72', frog: '#4fa65b', belly: '#d9ecae', water: '#4aa3c7', leaf: '#3f8f5a', leaf2: '#5aab62', trunk: '#7c5136', red: '#ef5d60', yel: '#ffc93c', vio: '#8e6bbf', white: '#fffdf6', ink: '#33262b' } },
+  felt: { name: 'Felt', about: 'Soft, like handmade toys', p: { sky: '#b9d8e8', sun: '#ffd98a', far: '#8fb7a4', mid: '#8fbd84', ground: '#9cc77f', path: '#e9d3a6', soil: '#9b7253', roof: '#b5654f', wall: '#f6e8d2', door: '#e2a24a', win: '#ffe09a', bunny: '#fbf1e6', pink: '#f3b1ab', cap: '#5b86ad', bag: '#c9604e', mole: '#85727f', frog: '#7fb85c', belly: '#dfe9ae', water: '#7dbcd6', leaf: '#6ba35e', leaf2: '#84b56a', trunk: '#8f6a4e', red: '#e0675c', yel: '#f6c44e', vio: '#a07fc4', white: '#fffaf0', ink: '#33262b' } },
+  simple: { name: 'Simple', about: 'Flat drawings, the lightest' }
+};
+LOOKS.simple.p = LOOKS.paper.p;
+const E = (cx, cy, rx, ry = rx) => `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`;
+// The texture of a look, as an SVG filter. q is the size of the drawing it is used on.
+const TEXTURE = {
+  paper: (id, q, hi) => `<filter id="${id}" x="-20%" y="-20%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="${0.7 / q}" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0 0 0 -.17" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="gr"/><feOffset in="SourceAlpha" dx="${-1.4 * q}" dy="${-1.6 * q}" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0" result="lip"/><feOffset in="SourceAlpha" dx="${1.4 * q}" dy="${1.6 * q}" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="e"/><feFlood flood-color="${hi}" flood-opacity=".55"/><feComposite in2="e" operator="in" result="hi"/><feDropShadow in="SourceGraphic" dx="${3 * q}" dy="${5 * q}" stdDeviation="${3.2 * q}" flood-color="#10181c" flood-opacity=".42" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="gr"/><feMergeNode in="lip"/><feMergeNode in="hi"/></feMerge></filter>`,
+  felt: (id, q, hi) => `<filter id="${id}" x="-20%" y="-20%" width="145%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="${9 * q}" result="b"/><feTurbulence type="fractalNoise" baseFrequency="${0.34 / q}" numOctaves="3" seed="7" result="t"/><feColorMatrix in="t" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .3 0 0 0 0" result="ta"/><feComposite in="b" in2="ta" operator="arithmetic" k2="1" k3=".22" result="bump"/><feDiffuseLighting in="bump" surfaceScale="${9 * q}" diffuseConstant="1.12" lighting-color="#fff6e8" result="l"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="1.06" k2=".06" result="c"/><feTurbulence type="fractalNoise" baseFrequency="${0.25 / q}" numOctaves="2" seed="5" result="e"/><feDisplacementMap in="c" in2="e" scale="${4 * q}" result="c1"/><feDisplacementMap in="SourceAlpha" in2="e" scale="${4 * q}" result="a1"/><feComposite in="c1" in2="a1" operator="in" result="c2"/><feDropShadow in="c2" dx="${3 * q}" dy="${6 * q}" stdDeviation="${4.5 * q}" flood-color="#1c1a16" flood-opacity=".38"/></filter>`
+};
+const mixC = (a, b, k) => { const h = (c) => c[0] === '#' ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : c.match(/[\d.]+/g).map(Number); const y = h(b); return `rgb(${h(a).map((v, i) => Math.round(v + (y[i] - v) * k)).join()})`; };
+// Each picture: [left, top, width, height], the drawing, anything that stays live on top of it, and how large it is ever used.
+function drawings(p, look, doors) {
+  const plain = look === 'simple', dark = (c, k = 0.35) => mixC(c, p.shade, k), lite = (c, k = 0.35) => mixC(c, p.white, k);
+  const s = (d, c) => plain ? `<path d="${d}" fill="${c}" stroke="${p.line}" stroke-width="4.6" stroke-linejoin="round"/>` : `<path d="${d}" fill="${c}" filter="url(#f)"/>`;
+  const l = (d, c = p.line, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const t = (d, c, w) => (plain ? l(d, p.line, w + 5) : '') + `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${plain ? '' : ' filter="url(#f)"'}/>`;
+  const z = (k, a, x = 0, y = 0) => `<g transform="translate(${x} ${y}) scale(${k})">${a}</g>`;
+  const cheek = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="6" fill="${p.pink}" opacity=".75"/>`;
+  const eyes = (x, y, r) => `<g class="eye">${[-x, x].map((a) => `<circle cx="${a}" cy="${y}" r="${r}" fill="${p.ink}"/><circle cx="${a + r * 0.35}" cy="${y - r * 0.4}" r="${r * 0.36}" fill="${p.white}"/>`).join('')}</g><path class="none line lid" d="M${-x - 5} ${y} q5 5 10 0 M${x - 5} ${y} q5 5 10 0"/>`;
+  const glasses = `<g fill="${p.white}" fill-opacity=".55" stroke="${p.ink}" stroke-width="3.4"><circle cx="-19" cy="-108" r="14"/><circle cx="19" cy="-108" r="14"/><path d="M-5 -110Q0 -114 5 -110" fill="none"/></g>`;
+  const paw = (q) => s(E(q * 50, -44, 17, 13), p.pink) + l(`M${q * 62} -40l${q * 5} 6M${q * 52} -34l${q * 3} 7`, dark(p.pink), 3);
+  const moleBody = s('M-50 -14C-62 -70 -44 -138 0 -138S62 -70 50 -14C36 2 -36 2 -50 -14Z', p.mole) + s('M-34 -12C-38 -40 -26 -58 0 -58S38 -40 34 -12C22 -4 -22 -4 -34 -12Z', lite(p.mole, 0.45));
+  const moleFace = s(E(0, -86, 23, 16), lite(p.mole, 0.6)) + s(E(0, -95, 12, 9), p.red) + l('M-9 -78Q0 -71 9 -78') + glasses + l('M-8 -137q3 -14 10 -14M4 -138q5 -9 12 -8', dark(p.mole), 3);
+  const feet = s(E(-20, -5, 18, 9), p.pink) + s(E(20, -5, 18, 9), p.pink);
+  const frogHead = s(E(-28, -134, 19), p.frog) + s(E(28, -134, 19), p.frog) + s('M-60 -98C-60 -130 -30 -138 0 -138S60 -130 60 -98C60 -72 30 -64 0 -64S-60 -72 -60 -98Z', p.frog) + s(E(-28, -135, 12), p.white) + s(E(28, -135, 12), p.white) + l('M-36 -98Q0 -68 36 -98', dark(p.frog, 0.6), 4) + cheek(-44, -96) + cheek(44, -96);
+  const frog = z(0.58, s('M-70 -4C-80 -34 -40 -40 -28 -20L-22 -2Z', p.frog) + s('M70 -4C80 -34 40 -40 28 -20L22 -2Z', p.frog) + s('M-38 -8C-46 -56 -28 -78 0 -78S46 -56 38 -8C26 2 -26 2 -38 -8Z', p.frog) + s('M-24 -8C-28 -44 -18 -58 0 -58S28 -44 24 -8C14 -2 -14 -2 -24 -8Z', p.belly) + frogHead + s('M0 -58L-24 -70V-46Z', p.vio) + s('M0 -58L24 -70V-46Z', p.vio) + s(E(0, -58, 6), dark(p.vio, 0.2)));
+  const bag = (c) => z(0.6, t('M80 -52V-66H106V-52', p.ink, 5) + s('M58 -52H128V-2H58Z', c) + s('M72 -52H80V-2H72ZM106 -52H114V-2H106Z', p.trunk));
+  const win = (x, y) => s(`M${x - 18} ${y}V${y - 36}H${x + 18}V${y}Z`, p.win) + l(`M${x} ${y - 35}V${y - 1}M${x - 17} ${y - 18}H${x + 17}`, dark(p.soil, 0.2), 3.4) + s(`M${x - 23} ${y}H${x + 23}V${y + 10}H${x - 23}Z`, p.soil) + [-12, 0, 12].map((q) => s(E(x + q, y - 4, 6), q ? p.red : p.yel)).join('');
+  const flower = (c) => l('M0 0V26', dark(p.leaf, 0.2), 4) + s('M0 18Q14 4 18 12Q12 24 0 22Z', p.leaf) + [0, 72, 144, 216, 288].map((a) => `<g transform="rotate(${a})">${s(E(0, -10, 7, 9), c)}</g>`).join('') + s(E(0, 0, 6), c === p.yel ? p.red : p.yel);
+  const out = {
+    'b-ear-l': [[-36, -132, 42, 62], z(0.54, s('M-22 -146C-46 -178 -46 -232 -28 -238C-8 -240 -2 -190 -6 -146Z', p.bunny) + s('M-22 -156C-34 -182 -33 -218 -26 -222C-15 -222 -12 -186 -13 -156Z', p.pink))],
+    'b-ear-r': [[-4, -132, 42, 62], z(0.54, s('M8 -146C10 -190 26 -236 44 -228C60 -218 46 -170 26 -142Z', p.bunny) + s('M15 -154C18 -186 30 -214 39 -212C46 -204 36 -174 24 -152Z', p.pink))],
+    'b-body': [[-32, -56, 72, 66], z(0.54, s(E(-19, -6, 20, 10), p.bunny) + s(E(19, -6, 20, 10), p.bunny) + s('M-34 -10C-42 -50 -28 -88 0 -88S42 -50 34 -10C22 2 -22 2 -34 -10Z', p.bunny) + s('M-30 -78C-10 -66 14 -66 32 -78L30 -90H-28Z', p.red) + l('M-24 -72L26 -30', dark(p.bag), 5) + s('M12 -40H50V-10Q31 -4 12 -10Z', p.bag) + l('M13 -39L31 -24L49 -39', dark(p.bag), 3))],
+    'b-arm': [[-30, -42, 24, 32], z(0.54, s(E(-34, -46, 10, 17), p.bunny))],
+    'b-arms': [[-52, -146, 104, 122], t('M-19 -36L-36 -80L-24 -132', p.bunny, 10) + t('M19 -36L36 -80L24 -132', p.bunny, 10)],
+    'b-head': [[-34, -100, 72, 66], z(0.54, s('M-48 -118C-48 -146 -26 -158 0 -158S48 -146 48 -118C48 -92 24 -80 0 -80S-48 -92 -48 -118Z', p.bunny) + cheek(-31, -105) + cheek(31, -105) + s('M-6 -110H6L0 -103Z', p.pink) + l('M0 -102Q-6 -94 -12 -99M0 -102Q6 -94 12 -99') + s('M-26 -149C-26 -172 26 -172 26 -149Q0 -142 -26 -149Z', p.cap) + s('M-30 -148Q0 -138 34 -148Q22 -134 -2 -135T-30 -148Z', dark(p.cap, 0.25)) + s(E(0, -157, 6), p.yel))],
+    'mole-face': [[-42, -92, 88, 80], s(E(0, -52, 34, 32), p.mole) + z(0.68, moleFace, 0, 17), eyes(12.5, -56, 3.2)],
+    'mole-base': [[-64, -26, 134, 52], s(E(0, -2, 58, 17), p.soil)],
+    'mole-body': [[-48, -98, 88, 108], z(0.6, moleBody + moleFace + paw(-1)), eyes(11, -64, 2.9)],
+    'mole-arm': [[20, -74, 56, 66], s('M24 -30L46 -62L58 -52L38 -18Z', p.mole) + s(E(55, -58, 11, 10), p.pink)],
+    'mole-stand': [[-58, -98, 122, 118], s(E(0, -2, 50, 14), p.soil) + z(0.6, moleBody + moleFace + paw(-1) + paw(1)), eyes(11, -64, 2.9)],
+    'mole-walk': [[-48, -98, 136, 108], z(0.6, feet + moleBody + moleFace + paw(-1) + paw(1)) + bag(p.red), eyes(11, -64, 2.9)],
+    'frog-face': [[-42, -88, 90, 74], z(0.58, frogHead, 0, 12), eyes(16, -66, 3.6)],
+    'frog-base': [[-68, -26, 142, 54], s(E(0, -2, 62, 17), p.water)],
+    'frog-body': [[-50, -98, 104, 108], frog, eyes(16, -78, 3.6)],
+    'frog-arm': [[20, -74, 56, 66], s('M20 -34L48 -62L58 -54L30 -20Z', p.frog) + s(E(56, -60, 10, 9), p.frog)],
+    'frog-stand': [[-50, -98, 104, 108], frog, eyes(16, -78, 3.6)],
+    'frog-walk': [[-50, -98, 138, 108], frog + bag(p.yel), eyes(16, -78, 3.6)],
+    burrow: [[-184, -212, 376, 236], z(0.9, s('M-190 6C-196 -120 -110 -218 0 -218S196 -120 190 6Z', p.soil) + s('M-192 -58C-178 -160 -96 -226 0 -226S178 -160 192 -58C164 -84 150 -108 128 -96C104 -140 88 -150 62 -136C40 -168 -16 -168 -38 -140C-66 -160 -90 -138 -104 -108C-140 -116 -160 -78 -192 -58Z', p.leaf2)
+      + [[-120, -150, p.yel], [-60, -194, p.white], [78, -184, p.red], [132, -130, p.white]].map(([x, y, c]) => s(E(x, y, 8), c) + s(E(x, y, 3), p.yel)).join('')
+      + s('M-62 6V-76A62 62 0 0 1 62 -76V6Z', dark(p.soil, 0.45)) + s('M-50 6V-74A50 50 0 0 1 50 -74V6Z', p.door) + l('M-18 4V-120M18 4V-120', dark(p.door, 0.22), 3) + s(E(32, -46, 6), p.yel) + l('M-20 -72H20', dark(p.door, 0.6), 7)
+      + s('M-58 -150H58V-190H-58Z', p.white) + l('M-14 -182H14V-160H-14ZM-14 -182L0 -169L14 -182', p.red, 3.6)
+      + [-1, 1].map((q) => s(`M${q * 108 - 24} -64A24 24 0 0 1 ${q * 108 + 24} -64V-34H${q * 108 - 24}Z`, p.win) + l(`M${q * 108} -87V-35M${q * 108 - 23} -60H${q * 108 + 23}`, dark(p.soil, 0.3), 4)).join('')), '', 0.6],
+    chimney: [[18, -148, 44, 66], z(0.6, s('M44 -150V-222H76V-140Z', p.roof) + s('M36 -220H84V-234H36Z', dark(p.roof, 0.2)))],
+    cottage: [[-78, -128, 162, 144], z(0.6, s('M-90 0V-112H90V0Z', p.wall) + s('M-118 -100C-90 -128 -46 -196 0 -200C46 -196 90 -128 118 -100C90 -88 -90 -88 -118 -100Z', p.roof) + [[-60, -122], [-24, -122], [12, -122], [48, -122], [-42, -146], [-6, -146], [30, -146], [-20, -170], [10, -170]].map(([x, y]) => l(`M${x - 12} ${y}q12 12 24 0`, dark(p.roof, 0.3), 3)).join('') + win(-60, -38) + win(60, -38) + s('M-34 6H34V-4H-34Z', lite(p.soil, 0.3)))],
+    mailbox: [[-34, -92, 74, 104], z(0.9, s('M-5 0V-40H5V0Z', p.trunk) + s('M-30 -30V-62A30 30 0 0 1 30 -62V-30Z', p.cap)) + s(E(0, -53, 17), p.white)],
+    'flag-up': [[18, -104, 44, 66], z(0.9, s('M27 -48V-108H33V-48Z', p.trunk) + s('M33 -108L62 -97L33 -84Z', p.red))],
+    'flag-down': [[-2, -52, 40, 20], z(0.9, s('M2 -44H34V-50H2Z', p.red))],
+    tree: [[-62, -140, 128, 156], z(0.8, s('M-9 0L-6 -60H6L10 0Z', p.trunk) + s('M-58 -78C-66 -118 -34 -124 -30 -140C-14 -168 26 -164 32 -138C66 -132 66 -86 44 -70C22 -52 -40 -50 -58 -78Z', p.leaf) + s(E(-20, -104, 6), p.red) + s(E(16, -124, 6), p.red) + s(E(24, -88, 6), p.red))],
+    bush: [[-54, -58, 112, 72], z(0.8, s('M-60 0C-74 -30 -44 -46 -34 -40C-26 -70 20 -70 28 -42C52 -50 70 -20 58 0C30 8 -30 8 -60 0Z', p.leaf2) + s(E(-22, -26, 6), p.yel) + s(E(14, -40, 6), p.white) + s(E(34, -18, 6), p.yel))],
+    pond: [[-54, -26, 114, 58], s(E(0, 0, 46, 18), p.water) + l('M-26 -6q8 -4 16 0M8 6q8 -4 16 0', lite(p.water, 0.6), 2.5)],
+    hole: [[-54, -26, 114, 58], s(E(0, 0, 46, 16), p.soil) + `<path d="${E(0, 0, 32, 9)}" fill="${p.ink}"/>`],
+    puff: [[-102, -78, 208, 136], s('M-88 32C-104 0 -72 -26 -56 -22C-46 -70 26 -78 42 -36C70 -44 100 0 84 32C40 48 -44 48 -88 32Z', p.puff)]
+  };
+  [p.red, p.yel, p.vio].forEach((c, i) => { out['bloom-' + i] = [[-20, -20, 44, 48], z(0.75, flower(c))]; });
+  doors.forEach((c, i) => { out['door-' + i] = [[-20, -54, 44, 62], z(0.6, s('M-25 0V-56A25 25 0 0 1 25 -56V0Z', c)) + `<g fill="${p.win}">${DOORS[i].window}</g>` + z(0.6, s(E(15, -26, 4), p.yel))]; });
+  return out;
+}
+// The strip along the top: sky, sun, clouds, hills and trees.
+function scenery(p, look, W, top, H) {
+  const plain = look === 'simple', x = (k) => (W * k).toFixed(0), y = (k) => (top * k).toFixed(0), u = Math.min(1, top / 150);
+  const s = (d, c, flat) => `<path d="${d}" fill="${c}"${plain ? '' : ` filter="url(#${flat ? 'big' : 'f'})"`}/>`;
+  const cloud = (cx, cy, k) => `<g transform="translate(${cx} ${cy}) scale(${k})">${s('M-60 20C-90 14 -78 -16 -50 -8C-40 -40 6 -36 12 -14C40 -28 62 0 48 8C74 6 72 22 52 20Z', p.white)}</g>`;
+  return `<rect x="-20" y="-20" width="${W + 40}" height="${top + 30}" fill="${p.sky}"/>` + s(E(W * 0.13, top * 0.36, 34 * u), p.sun) + cloud(x(0.36), y(0.26), 0.8 * u) + cloud(x(0.7), y(0.2), 0.65 * u) +
+    s(`M-20 ${y(0.75)} Q${x(0.2)} ${y(0.1)} ${x(0.45)} ${y(0.7)} T${W + 20} ${y(0.45)} V${H + 30} H-20 Z`, p.far, true) +
+    s(`M-20 ${y(0.95)} Q${x(0.3)} ${y(0.75)} ${x(0.55)} ${y(0.9)} T${W + 20} ${y(0.7)} V${H + 30} H-20 Z`, p.mid, true) +
+    s(`M-20 ${y(1.05)} Q${x(0.5)} ${y(0.88)} ${W + 20} ${y(1.05)} V${H + 30} H-20 Z`, p.ground, true);
+}
+
 const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
 
 (() => {
@@ -537,7 +574,7 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   // ======================= SAVING =======================
-  const blank = () => ({ v: SAVE_VERSION, path: TUNE.pathStart, easy: 0, drawn: {}, trail: null, count: 0, village: {}, moving: null, done: {}, gift: null, things: [], roads: [], life: 'lively', met: {} });
+  const blank = () => ({ v: SAVE_VERSION, path: TUNE.pathStart, easy: 0, drawn: {}, trail: null, count: 0, village: {}, moving: null, done: {}, gift: null, things: [], roads: [], life: 'lively', met: {}, look: 'paper' });
   function load() {
     const s = blank();
     try {
@@ -558,6 +595,7 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
       for (const f in s.village) { const d = DELIVERIES.find((j) => j.friend === f && j.gain === 'home'); s.done[d.id] = s.done[d.id] || 1; }   // saves from before there was a list
       if (Array.isArray(o.things)) s.things = o.things.filter((t, i) => t && LIFE[t.kind] && t.kind !== 'nap' && VILLAGE.plots[t.plot] && o.things.findIndex((u) => u && (u.kind === t.kind || u.plot === t.plot)) === i);
       if (PACE[o.life]) s.life = o.life;
+      if (LOOKS[o.look]) s.look = o.look;
       if (o.met && typeof o.met === 'object') for (const k of [...Object.keys(FRIENDS), ...Object.keys(LIFE)]) if (o.met[k]) s.met[k] = 1;
       const real = (id) => id === 'burrow' || !!s.village[id] || s.things.some((t) => t.kind === id);
       if (Array.isArray(o.roads)) s.roads = o.roads.filter((t) => t && real(t.from) && real(t.to) && goodInk(t.path));
@@ -662,18 +700,135 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     const lum = (c) => (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]) / 255;
     const a = {}; for (const k of ['sky', 'far', 'near', 'light', 'card', 'ink', 'pop', 'pop2']) a[k] = rgb(k);
     const dim = lum(a.card) < 0.4;                          // themes with dark paper stay dark, with no green mixed in
-    const ground = dim ? mix(a.near, a.far, 0.55) : GUISE.look ? mix(mix(a.far, a.near, 0.25), [104, 150, 84], 0.45) : a.far;
-    const css3 = (c) => `rgb(${c.join()})`;
     const redOnly = dim && a.light[0] > 2 * a.light[2];     // Night Watch has one dim color
-    const GREEN = (k) => redOnly ? mix(a.near, a.light, 0.3 + k * 0.4) : mix(mix([96, 158, 74], a.light, k), a.near, dim ? 0.45 : 0.08);
-    const BLUE = redOnly ? mix(a.near, a.light, 0.22) : mix([104, 172, 208], a.near, dim ? 0.55 : 0.12);
-    C = { ground, path: mix(ground, a.light, dim ? 0.22 : 0.38), letter: mix(ground, a.light, dim ? 0.4 : 0.62), grass: mix(ground, a.near, 0.35),
-      hill: mix(ground, a.sky, 0.4), hill2: mix(ground, a.sky, 0.7), sky: dim ? a.sky : mix(a.sky, a.light, 0.12), mole: mix(a.card, a.ink, dim ? 0.25 : 0.5), frog: GREEN(0.3), leaf: GREEN(0.05), water: BLUE, mist: mix(ground, a.light, dim ? 0.5 : 0.8), smoke: dim ? mix(ground, a.light, 0.45) : mix(ground, a.card, 0.75), soil: mix(a.ink, a.pop, dim ? 0.1 : 0.4),
-      petal: dim ? a.light : a.card, pop: a.pop, pop2: a.pop2, light: a.light, ink: dim ? a.near : a.ink };
-    if (dim) C.soil = mix(a.near, a.far, 0.9);
-    C.doors = DOORS.map((d, i) => css3(redOnly ? mix(a.near, a.light, 0.25 + i * 0.22) : mix(d.color, dim ? a.near : a.card, dim ? 0.25 : 0.08)));
-    for (const k in C) if (k !== 'doors') C[k] = css3(C[k]);
+    const css3 = (c) => `rgb(${c.join()})`, hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    // Fit a color of the art to the theme. Light themes tint the land; dark ones keep only how light or dark each color is.
+    const fit = (c, land) => {
+      const v = lum(c);
+      if (redOnly) return mix(a.near, a.light, land ? 0.06 + 0.2 * v : 0.12 + 0.72 * v);
+      if (dim) return mix(mix(mix(a.near, a.far, 0.75), a.light, land ? 0.04 + 0.16 * v : 0.1 + 0.62 * v), c, land ? 0.1 : 0.34);
+      return GUISE.look ? mix(c, land ? a.far : a.light, land ? 0.24 : 0.05) : c;
+    };
+    const LAND = ['sky', 'far', 'mid', 'ground'], src = LOOKS[save.look].p; P = {};
+    for (const k in src) P[k] = css3(fit(hex(src[k]), LAND.includes(k)));
+    P.ink = dim ? css3(mix(a.near, [0, 0, 0], 0.3)) : src.ink; P.line = dim ? P.ink : css3(mix(hex(src.ink), hex(src.soil), 0.3)); P.shade = dim ? P.ink : '#2a1c28';
+    if (dim) P.path = css3(fit(hex(src.path), true).map((v, i) => v + (a.light[i] - v) * 0.16));
+    P.puff = dim ? mixC(P.path, P.white, 0.4) : mixC(P.white, P.sky, 0.12);
+    P.star = dim ? css3(a.light) : '#ffe27a';
+    C = { ground: P.ground, path: P.path, letter: mixC(P.path, P.white, dim ? 0.22 : 0.45), grass: mixC(P.ground, P.shade, 0.24), mole: P.mole, frog: P.frog, leaf: P.leaf, water: P.water, soil: P.soil, smoke: mixC(P.white, P.sky, dim ? 0.35 : 0.1),
+      petal: P.white, pop: P.yel, pop2: P.red, light: P.star, ink: P.ink };
+    C.doors = DOORS.map((d) => css3(fit(d.color, false)));
+    if (redOnly) C.doors = DOORS.map((_, i) => css3(mix(a.near, a.light, 0.25 + i * 0.2)));
     for (const k of ['ground', 'mole', 'soil', 'frog', 'leaf', 'water']) scene.style.setProperty('--m-' + k, C[k]);
+    for (const [k, v] of [['ink', 'ink'], ['light', 'star'], ['card', 'white'], ['pop', 'yel'], ['pop2', 'red']]) scene.style.setProperty('--g-art-' + k, P[v]);
+    loadArt();
+  }
+
+  // ======================= PICTURES: every drawing is painted once, with its texture, and then only moved =======================
+  let P = {}, artTurn = 0, artKey = '', artURLs = [];
+  const store0 = {}; for (const g of [...$('art').children]) store0[g.id] = g.innerHTML;   // items, props and buildings, as drawn in <defs>
+  const expand = (t) => t.replace(/<use href="#seat"( y="(-?\d+)")?\s*(?:\/>|><\/use>)/g, (_, a, y) => `<g transform="translate(0 ${y || 0})">${store0.seat}</g>`);
+  const boxes = { garden: [-68, -62, 142, 82], bakery: [-60, -108, 124, 122], hammock: [-90, -94, 184, 108], seat: [-34, -8, 74, 156], swing: [-72, -152, 150, 170], fountain: [-62, -92, 130, 112], library: [-62, -108, 130, 122], bandstand: [-70, -126, 146, 142], pad: [-48, -28, 100, 60] };
+  const cssFor = (texture) => `.fur{fill:${P.white}}.mole{fill:${P.mole}}.soil{fill:${P.soil}}.frog{fill:${P.frog}}.leaf{fill:${P.leaf}}.water{fill:${P.water}}.ink{fill:${P.ink}}.pop{fill:${P.yel}}.pop2{fill:${P.red}}.none{fill:none}` +
+    `.none.line{stroke:${P.trunk};stroke-width:3;stroke-linecap:round;stroke-linejoin:round}` + (texture ? '.fur,.soil,.leaf,.water,.pop,.pop2,.frog,.mole{filter:url(#g)}' : '');
+  function allArt() {
+    const own = drawings(P, save.look, C.doors), list = {};
+    for (const id in store0) if (!['star', 'prop-zzz'].includes(id)) list[id] = [boxes[id] || [-46, -62, 98, 90], expand(store0[id]), '', 1];
+    list['swing-frame'] = [boxes.swing, store0.swing.replace(/<use href="#seat"[^>]*>(<\/use>)?/, ''), '', 1];
+    return Object.assign(list, own);
+  }
+  const defs = (list) => { let out = ''; for (const id of ['star', 'prop-zzz']) out += `<g id="${id}">${store0[id]}</g>`; for (const id in list) out += `<g id="${id}">${list[id]}</g>`; $('art').innerHTML = out; };
+  const vars = (t) => t.replace(/var\(--g-art-(\w+)\)/g, (_, k) => ({ ink: P.ink, light: P.star, card: P.white, pop: P.yel, pop2: P.red })[k]).replace(/var\(--m-(\w+)\)/g, (_, k) => C[k]);
+  // One drawing, painted at the size it is used, as a picture address.
+  async function picture(w, h, k, box, art, keep) {
+    const hi = P.white, look = save.look, T = TEXTURE[look], big = look === 'paper' ? T('big', 1, hi) : `<filter id="big" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="3" seed="7" result="t"/><feDiffuseLighting in="t" surfaceScale=".5" diffuseConstant="1.14" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="1.04"/><feComposite in2="SourceAlpha" operator="in"/></filter>`;
+    const pw = Math.max(1, Math.round(w * k)), ph = Math.max(1, Math.round(h * k)), img = new Image();
+    img.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="${SVG}" width="${pw}" height="${ph}" viewBox="${box.join(' ')}"><style>${cssFor(true)}</style><defs>${T('f', 1, hi)}${T('g', 0.6, hi)}${big}</defs>${vars(art)}</svg>`);
+    await img.decode();
+    const c = document.createElement('canvas'); c.width = pw; c.height = ph; c.getContext('2d').drawImage(img, 0, 0);
+    const blob = await new Promise((done) => c.toBlob(done)); if (keep) return blob;
+    const url = URL.createObjectURL(blob), ready = new Image();
+    ready.src = url; await ready.decode();
+    return url;
+  }
+  // Finished pictures are kept on the device in the game's own database, so they are made once for each look and theme.
+  // Raise ART when any drawing or texture changes. Everything still works if the database is blocked, full or slow.
+  const ART = 1;
+  const shelf = (work) => new Promise((done) => {
+    setTimeout(done, 1500);
+    try {
+      const open = indexedDB.open('burrow-post-art', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('sets');
+      open.onerror = () => done();
+      open.onsuccess = () => {
+        try { const tx = open.result.transaction('sets', 'readwrite'), out = work(tx.objectStore('sets')); tx.oncomplete = () => { open.result.close(); done(out && out.result); }; tx.onabort = tx.onerror = () => { open.result.close(); done(); }; } catch (_) { done(); }
+      };
+    } catch (_) { done(); }
+  });
+  const fetchSet = (key) => shelf((sets) => sets.get(key));
+  const keepSet = (key, pics) => shelf((sets) => {
+    const all = sets.getAll(), keys = sets.getAllKeys();     // room for ten sets; the oldest go first, and old versions always
+    keys.onsuccess = () => {
+      const old = keys.result.map((k, i) => ({ k, at: all.result[i].at || 0 })).sort((a, b) => b.at - a.at);
+      old.forEach((o, i) => { if (i >= 9 || !String(o.k).startsWith(ART + '|')) sets.delete(o.k); });
+      sets.put({ at: Date.now(), pics }, key);
+    };
+  });
+  async function loadArt() {
+    const key = save.look + JSON.stringify(P); if (key === artKey) return;
+    artKey = key; const mine = ++artTurn, list = allArt(), flat = {};
+    const first = !$('art').querySelector('#cottage');
+    // Plain drawings at once: they are the Simple look, and stand in if pictures can't be made.
+    for (const id in list) flat[id] = list[id][1] + (list[id][2] || '');
+    defs(flat); scene.style.backgroundImage = '';
+    if (save.look === 'simple') { scene.classList.remove('baking'); return; }
+    if (first) { scene.classList.add('baking'); setTimeout(() => scene.classList.remove('baking'), 900); }   // kept pictures arrive before this
+    const sharp = 1.12 * Math.min(window.devicePixelRatio || 1, 2), name = [ART, sharp, key, C.doors.join()].join('|'), ids = Object.keys(list);
+    const urls = [], done = {};
+    const found = await fetchSet(name); if (mine !== artTurn) return;
+    let pics = found && found.pics;
+    if (!pics || !pics.ground || ids.some((id) => !(pics[id] instanceof Blob))) {
+      pics = {}; let whole = true;
+      const make = async (id) => {
+        const [b, art, , k] = list[id] || [[0, 0, 256, 256], groundTile()];
+        try { pics[id] = await picture(b[2], b[3], id === 'ground' ? 1 : sharp * (k || 1), b, art, true); } catch (e) { whole = false; console.warn('Plain drawing used for ' + id, e); }
+      };
+      const todo = ['ground', ...ids];
+      for (let i = 0; i < todo.length; i += 4) { await Promise.all(todo.slice(i, i + 4).map(make)); if (mine !== artTurn) return; }
+      if (whole) keepSet(name, pics);
+    }
+    const address = async (id) => {
+      const u = URL.createObjectURL(pics[id]), img = new Image(); urls.push(u); img.src = u;
+      try { await img.decode(); return u; } catch (_) { return null; }
+    };
+    await Promise.all(ids.map(async (id) => {
+      const u = pics[id] && await address(id), b = list[id][0];
+      done[id] = u ? `<image href="${u}" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>${list[id][2] || ''}` : flat[id];
+    }));
+    const ground = pics.ground && await address('ground');
+    if (mine !== artTurn) { urls.forEach((u) => URL.revokeObjectURL(u)); return; }
+    defs(done); if (ground) scene.style.backgroundImage = `url(${ground})`;
+    const old = artURLs; artURLs = urls; setTimeout(() => old.forEach((u) => URL.revokeObjectURL(u)), 1000);
+    await paintScenery();
+    scene.classList.remove('baking');
+  }
+  const groundTile = () => save.look === 'paper'
+    ? `<filter id="tile" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0 0 0 -.14"/></filter><rect width="256" height="256" filter="url(#tile)"/>`
+    : `<filter id="tile" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="3" seed="7" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0 0 0 -.42"/></filter><rect width="256" height="256" filter="url(#tile)" opacity=".34"/>`;
+  // Sky and hills depend on the size of the screen, so they are painted apart from the rest.
+  let sceneKey = '', sceneURL = '';
+  async function paintScenery() {
+    const top = H > W ? H * 0.17 : H * (trail ? 0.15 : 0.09), tall = Math.ceil(top + 34), key = [W, H, top, artKey].join(); if (!W || key === sceneKey) return;
+    sceneKey = key; const art = scenery(P, save.look, W, top, tall);
+    if (save.look === 'simple') { $('hills').innerHTML = `<svg width="${W}" height="${tall}" overflow="hidden">${art}</svg>`; return; }
+    $('hills').innerHTML = `<svg width="${W}" height="${tall}" overflow="hidden">${scenery(P, 'simple', W, top, tall)}</svg>`;
+    try {
+      const url = await picture(W, tall, dpr, [0, 0, W, tall], art);
+      if (key !== sceneKey) { URL.revokeObjectURL(url); return; }
+      // The lower edge melts into the ground, which has the same color and texture.
+      $('hills').innerHTML = `<image href="${url}" width="${W}" height="${tall}" style="-webkit-mask-image:linear-gradient(#000 ${Math.round(100 - 1800 / tall)}%,transparent);mask-image:linear-gradient(#000 ${Math.round(100 - 1800 / tall)}%,transparent)"/>`;
+      if (sceneURL) URL.revokeObjectURL(sceneURL); sceneURL = url;
+    } catch (_) { $('hills').innerHTML = `<svg width="${W}" height="${tall}" overflow="hidden">${scenery(P, 'simple', W, top, tall)}</svg>`; }
   }
 
   // ======================= FLOWERS: pictures made once, then stamped =======================
@@ -688,13 +843,15 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     sprites = KINDS.map((k, i) => {
       const c = document.createElement('canvas'), n = c.width = c.height = Math.ceil(k.size * scale * dpr) + 4, g = c.getContext('2d');
       const r = k.size * scale * dpr;
+      const flat = save.look === 'simple', petal = C[set[i]], mid = C[set[i] === k.middle ? 'light' : k.middle];
       g.translate(n / 2, n / 2);
-      g.fillStyle = C[set[i]]; g.strokeStyle = C.ink; g.lineWidth = Math.max(1, r * 0.022);
+      if (!flat) { g.shadowColor = 'rgba(16,20,22,.42)'; g.shadowBlur = r * 0.05; g.shadowOffsetX = r * 0.025; g.shadowOffsetY = r * 0.045; }
+      g.fillStyle = petal; g.strokeStyle = flat ? C.ink : mixC(petal, save.look === 'felt' ? P.shade : P.white, save.look === 'felt' ? 0.16 : 0.45); g.lineWidth = Math.max(1, r * 0.022);
       for (let i = 0; i < k.petals; i++) {
         g.save(); g.rotate(i / k.petals * Math.PI * 2); g.beginPath();
-        g.ellipse(0, -r * k.long * 0.56, r * k.wide, r * k.long * 0.44, 0, 0, 7); g.fill(); g.stroke(); g.restore();
+        g.ellipse(0, -r * k.long * 0.52, r * k.wide * (flat ? 1 : 0.94), r * k.long * 0.4, 0, 0, 7); g.fill(); g.shadowColor = 'transparent'; g.stroke(); if (!flat) g.shadowColor = 'rgba(16,20,22,.3)'; g.restore();
       }
-      g.fillStyle = C[set[i] === k.middle ? 'light' : k.middle]; g.beginPath(); g.arc(0, 0, r * k.eye, 0, 7); g.fill(); g.stroke();
+      g.fillStyle = mid; g.beginPath(); g.arc(0, 0, r * k.eye, 0, 7); g.fill(); g.shadowColor = 'transparent'; g.strokeStyle = flat ? C.ink : mixC(mid, P.white, 0.4); g.stroke();
       return c;
     });
   }
@@ -728,11 +885,8 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   function paint() {
     if (!W) return;
     makeSprites();
-    const top = H > W ? H * 0.17 : H * (trail ? 0.15 : 0.09), x = (k) => (W * k).toFixed(0), y = (k) => (top * k).toFixed(0);
-    $('hills').innerHTML = `<rect width="${W}" height="${top + 4}" fill="${C.sky}"/>` +
-      `<path fill="${C.hill2}" d="M0 ${y(.75)} Q${x(.2)} ${y(.1)} ${x(.45)} ${y(.7)} T${W} ${y(.45)} V${top + 5} H0 Z"/>` +
-      `<path fill="${C.hill}" d="M0 ${y(.95)} Q${x(.3)} ${y(.75)} ${x(.55)} ${y(.9)} T${W} ${y(.7)} V${top + 5} H0 Z"/>` +
-      `<path fill="${C.ground}" d="M0 ${top + 8} V${y(1.02)} Q${x(.5)} ${y(.86)} ${W} ${y(1.02)} V${top + 8} Z"/>`;
+    const top = H > W ? H * 0.17 : H * (trail ? 0.15 : 0.09);
+    paintScenery();
     paintTrail(top);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (trail) for (const f of trail.flowers) stamp(f, 1);
@@ -745,6 +899,9 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     paintVillage(); paintMist(); paintGuide();
     placeAll();
   }
+  // A path as a strip of the material: a shadow below, a light edge, then the strip.
+  const strip = (all, w, color) => (save.look === 'simple' ? '' : `<g transform="translate(3 6)" stroke="#10181c" stroke-opacity=".13" stroke-width="${w + 4}">${all}</g><g transform="translate(2 4)" stroke="#10181c" stroke-opacity=".2" stroke-width="${w}">${all}</g>` +
+    `<g transform="translate(-1.2 -1.6)" stroke="${mixC(color, P.white, 0.6)}" stroke-width="${w}">${all}</g>`) + `<g stroke="${color}" stroke-width="${w}">${all}</g>` + (save.look === 'felt' ? `<g stroke="${P.white}" stroke-opacity=".16" stroke-width="${w * 0.72}">${all}</g>` : '');
   function paintTrail(top) {
     let seed = 7, grass = '';
     const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -752,12 +909,16 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
       const gx = Math.round(rnd() * W), gy = Math.round(top * 1.25 + rnd() * (H - top * 1.4));
       grass += `M${gx} ${gy}l-6 -12M${gx} ${gy}v-16M${gx} ${gy}l6 -12`;
     }
+    // Trees, bushes and wildflowers in the margins, where nothing is ever placed or drawn.
+    const wide = W > H, decor = (wide ? [['tree', 0.055, 0.5], ['bush', 0.09, 0.9], ['tree', 0.94, 0.97], ['bush', 0.86, 0.3], ['bloom-0', 0.045, 0.66], ['bloom-1', 0.1, 0.7], ['bloom-2', 0.15, 0.955], ['bloom-1', 0.88, 0.87], ['bloom-0', 0.84, 0.95], ['bloom-2', 0.06, 0.27]]
+      : [['tree', 0.12, 0.955], ['bush', 0.88, 0.95], ['tree', 0.78, 0.93], ['bloom-0', 0.3, 0.95], ['bloom-1', 0.42, 0.975], ['bloom-2', 0.6, 0.96], ['bloom-1', 0.08, 0.27], ['bloom-0', 0.9, 0.25]])
+      .map(([id, dx, dy]) => `<use href="#${id}" x="${(W * dx).toFixed(0)}" y="${(H * dy).toFixed(0)}"/>`).join('');
     const at = `transform="translate(${ox} ${oy}) scale(${scale})" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
     const all = trail ? trail.lines.map((l) => `<path d="${l.d}"/>`).join('') : '';
-    $('trail').innerHTML = `<path d="${grass}" fill="none" stroke="${C.grass}" stroke-width="3" stroke-linecap="round"/>` +
-      `<g id="path" ${at} stroke="${C.path}" stroke-width="${trail ? trail.width : 0}">${all}</g>` +
+    $('trail').innerHTML = `<path d="${grass}" fill="none" stroke="${C.grass}" stroke-width="3" stroke-linecap="round"/>${decor}` +
+      `<g id="path" ${at}>${strip(all, trail ? trail.width : 0, C.path)}</g>` +
       `<g id="extras" transform="translate(${ox} ${oy}) scale(${scale})">${trail ? trail.extras : ''}</g>` +
-      `<g id="letter" ${at} stroke="${C.letter}" stroke-width="78" opacity="0">${all}</g>`;
+      `<g id="letter" ${at} opacity="0">${strip(all, 78, C.letter)}</g>`;
     showRise(rise);
   }
 
@@ -809,7 +970,7 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   const ITEM_NAMES = [...LATER_ITEMS, ...DELIVERIES.map((d) => d.item)];
   const wordsFor = (job) => !save.done[job.id] ? job.first : [isMisty(job) ? 'misty' : `ask-${job.friend}-more`, `thanks-${job.friend}-more`];
   const isMisty = (job) => save.done[job.id] ? save.count % 3 === 2 : !!job.mist;
-  const parcelArt = (job, item) => `<use href="#item-${item}"/><circle class="fur line" cx="0" cy="-22" r="16"/><use href="#${job.friend}-face" transform="translate(0 -3) scale(.35)"/>`;
+  const parcelArt = (job, item) => `<use href="#item-${item}"/><circle fill="${P.white}" stroke="${P.line}" stroke-width="1.6" cx="0" cy="-22" r="16"/><use href="#${job.friend}-face" transform="translate(0 -3) scale(.35)"/>`;
   // Lily pads on the curves, and tunnel holes where the pen has to jump to another stroke.
   function makeExtras() {
     let out = '';
@@ -823,7 +984,7 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     }
     trail.holes = [];
     for (let i = 1; i < trail.lines.length; i++) trail.holes.push(trail.lines[i - 1].pts[trail.lines[i - 1].pts.length - 1], trail.lines[i].pts[0]);
-    for (const h of trail.holes) out += `<ellipse class="soil line" cx="${h[0]}" cy="${h[1] + 14}" rx="46" ry="16"/><ellipse fill="${C.ink}" cx="${h[0]}" cy="${h[1] + 14}" rx="32" ry="9"/>`;
+    for (const h of trail.holes) out += `<use href="#hole" x="${h[0]}" y="${h[1] + 14}"/>`;
     trail.extras = out;
   }
 
@@ -839,8 +1000,8 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   }
   const mistLook = (p) => p.left > 0 ? (0.35 + 0.6 * p.left).toFixed(2) : 0;
   function paintMist() {
-    $('mist').innerHTML = !trail ? '' : `<g transform="translate(${ox} ${oy}) scale(${scale})" fill="${C.mist}">` + trail.puffs.map((p) =>
-      `<g opacity="${mistLook(p)}"><ellipse cx="${p.x}" cy="${p.y + 12}" rx="92" ry="36"/><circle cx="${p.x - 38}" cy="${p.y - 8}" r="38"/><circle cx="${p.x + 6}" cy="${p.y - 24}" r="46"/><circle cx="${p.x + 48}" cy="${p.y - 4}" r="34"/></g>`).join('') + '</g>';
+    $('mist').innerHTML = !trail ? '' : `<g transform="translate(${ox} ${oy}) scale(${scale})">` + trail.puffs.map((p) =>
+      `<g opacity="${mistLook(p)}"><use href="#puff" x="${p.x}" y="${p.y}"/></g>`).join('') + '</g>';
   }
   function wipe(x, y, far, ms, eraser) {                    // true while mist is still in the way
     let blocked = false;
@@ -872,7 +1033,7 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     world.style.opacity = 1; $('again').hidden = true; $('doors').hidden = true;
     rise = 0; layout();
     const f1 = job.friend;
-    $('friend').innerHTML = `<use href="#${f1}-base"/><g id="friend-top"><use href="#${f1}-body"/><g id="friend-arm" style="transform-origin:32px -28px"><path class="none line" style="stroke-width:19" d="M32 -28 L52 -50"/><path class="none" stroke="var(--m-${f1})" stroke-width="13" stroke-linecap="round" d="M32 -28 L52 -50"/></g></g>`;
+    $('friend').innerHTML = `<use href="#${f1}-base"/><g id="friend-top"><use href="#${f1}-body"/><g id="friend-arm" style="transform-origin:32px -28px"><use href="#${f1}-arm"/></g></g>`;
     $('parcel').innerHTML = parcelArt(job, trail.item); show('hint', false);
     const first = trail.lines[trail.stroke].pts[0], lastLine = trail.lines[trail.lines.length - 1].pts, last = lastLine[lastLine.length - 1];
     mood('perky', false); mood('sniff', false); mood('holding', false); look(null);
@@ -1050,11 +1211,9 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   const freeSpots = () => { const taken = Object.values(save.village).map((h) => h.spot); return VILLAGE.spots.map((_, i) => i).filter((i) => !taken.includes(i)).slice(0, VILLAGE.offered); };
   let daisies = [];                                         // flowers that pop up where she taps the grass
 
-  const doorArt = (i, big) => `<g transform="scale(${big})"><path class="line" fill="${C.doors[i]}" d="M-15 0 V-34 A15 15 0 0 1 15 -34 V0 Z"/><g class="fur" stroke="var(--g-art-ink)" stroke-width="1.5">${DOORS[i].window}</g><circle class="ink" cx="9" cy="-14" r="2.5"/></g>`;
-  const houseArt = (f, h) => `${h.chimney ? '<path class="pop2 line" d="M24 -96 V-142 H46 V-84 Z"/>' : ''}<use href="#${FRIENDS[f].house}"/>` + (h.door === null ? '<path class="fur line" stroke-dasharray="5 6" d="M-15 0 V-34 A15 15 0 0 1 15 -34 V0 Z"/>' : doorArt(h.door, 1));
-  const mailboxArt = (f, up) => `<path class="none line" style="stroke-width:7" d="M0 0 V-30"/>` +
-    `<path class="pop line" d="M-25 -28 V-56 A25 25 0 0 1 25 -56 V-28 Z"/><circle class="fur line" cx="0" cy="-53" r="17"/><use href="#${f}-face" transform="translate(0 -33) scale(.38)"/>` +
-    (up ? '<path class="line" d="M25 -46 V-96"/><path class="pop2 line" d="M25 -96 L50 -86 L25 -75 Z"/>' : '<path class="line" d="M25 -46 H-2"/>');
+  const doorArt = (i) => `<use href="#door-${i}"/>`;
+  const houseArt = (f, h) => `${h.chimney ? '<use href="#chimney"/>' : ''}<use href="#${FRIENDS[f].house}"/>` + (h.door === null ? `<path fill="${P.white}" stroke="${P.line}" stroke-width="3" stroke-dasharray="5 6" d="M-15 0 V-34 A15 15 0 0 1 15 -34 V0 Z"/>` : doorArt(h.door));
+  const mailboxArt = (f, up) => `<use href="#mailbox"/><use href="#${f}-face" transform="translate(0 -33) scale(.38)"/><use href="#flag-${up ? 'up' : 'down'}"/>`;
   const item = (id, x, y, art, size = 1) => ({ id, y, svg: `<g transform="translate(${x} ${y}) scale(${size})"><g data-id="${id}">${art}</g></g>` });
 
   function paintVillage() {
@@ -1064,7 +1223,7 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     for (const f in save.village) {
       const h = save.village[f], [x, y] = VILLAGE.spots[h.spot], up = !m && !save.gift && job.friend === f;
       list.push(item('house-' + f, x, y, houseArt(f, { door: h.door, chimney: h.smoke || (save.gift && save.gift.kind === 'chimney' && save.gift.friend === f) })), item('mail-' + f, x + 88, y + 8, mailboxArt(f, up)), item('friend-' + f, x - 74, y + 12, `<use href="#${f}-stand"/>`, 0.72));
-      if (FRIENDS[f].pond) under += `<ellipse class="water line" cx="${x - 66}" cy="${y + 14}" rx="46" ry="18"/>` + (h.pads ? `<use href="#pad" transform="translate(${x - 92} ${y + 20}) scale(.36)"/><use href="#pad" transform="translate(${x - 40} ${y + 22}) scale(.32)"/><use href="#pad" transform="translate(${x - 66} ${y + 14}) scale(.6)"/>` : '');
+      if (FRIENDS[f].pond) under += `<use href="#pond" x="${x - 66}" y="${y + 14}"/>` + (h.pads ? `<use href="#pad" transform="translate(${x - 92} ${y + 20}) scale(.36)"/><use href="#pad" transform="translate(${x - 40} ${y + 22}) scale(.32)"/><use href="#pad" transform="translate(${x - 66} ${y + 14}) scale(.6)"/>` : '');
     }
     if (m) {
       if (m.spot !== null) list.push(item('new-house', ...VILLAGE.spots[m.spot], houseArt(m.friend, m)));
@@ -1077,7 +1236,7 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
         for (let i = 1; i < 8; i++) under += `<circle cx="${sx + (x - sx) * i / 8}" cy="${sy + (y - sy) * i / 8}" r="6" fill="${C.path}"/>`;
       }
     }
-    save.things.forEach((t, i) => list.push(item('thing-' + i, ...VILLAGE.plots[t.plot], `<use href="#${t.kind}"/>`)));
+    save.things.forEach((t, i) => list.push(item('thing-' + i, ...VILLAGE.plots[t.plot], t.kind === 'swing' ? '<use href="#swing-frame"/><g class="seat"><use href="#seat" y="-140"/></g>' : `<use href="#${t.kind}"/>`)));
     if (stage === 'pick-plot') freePlots().forEach((i) => list.push(item('plot-' + i, ...VILLAGE.plots[i], `<ellipse cx="0" cy="-10" rx="54" ry="22" fill="${C.path}" stroke="${C.letter}" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 11"/><path class="none" stroke="${C.letter}" stroke-width="5" stroke-linecap="round" d="M0 -10 V-30 M0 -20 q-12 -2 -13 -13 M0 -20 q12 -2 13 -13"/>`)));
     const road = save.gift && save.gift.kind === 'road' && inkJob();
     if (road) for (let i = 1; i < 9; i++) under += `<circle cx="${road.from[0] + (road.to[0] - road.from[0]) * i / 9}" cy="${road.from[1] + (road.to[1] - road.from[1]) * i / 9}" r="6" fill="${C.path}"/>`;
@@ -1223,7 +1382,7 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   function showDoors() {
     const box = $('doors'); box.hidden = stage !== 'pick-door';
     if (box.hidden) return;
-    box.innerHTML = DOORS.map((_, i) => `<button aria-label="Door ${i + 1}"><svg width="112" height="116" viewBox="-28 -55 56 58">${doorArt(i, 1)}</svg></button>`).join('');
+    box.innerHTML = DOORS.map((_, i) => `<button aria-label="Door ${i + 1}"><svg width="112" height="116" viewBox="-28 -55 56 58">${doorArt(i)}</svg></button>`).join('');
     [...box.children].forEach((b, i) => tap(b, () => pickDoor(i)));
   }
   function pickDoor(i) {
@@ -1243,10 +1402,17 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
   }
   function drawInk(strokes, color, only) {                         // `only`: just the newest piece of the last stroke
     ctx.save(); ctx.setTransform(scale * dpr, 0, 0, scale * dpr, ox * dpr, oy * dpr);
+    const lift = save.look !== 'simple' && (color || C.path) === C.path;
     ctx.strokeStyle = color || C.path; ctx.lineCap = ctx.lineJoin = 'round';
     for (const l of only !== undefined ? strokes.slice(-1) : strokes) for (let i = Math.max(3, only || 3); i < l.length; i += 3) {
       ctx.lineWidth = 12 + 0.2 * l[i + 2];
       ctx.beginPath(); ctx.moveTo(l[i - 3], l[i - 2]); ctx.lineTo(l[i], l[i + 1]); ctx.stroke();
+    }
+    if (lift) {                                             // the shadow goes behind every road, so crossings stay one piece
+      ctx.globalCompositeOperation = 'destination-over'; ctx.strokeStyle = mixC(P.ground, '#10181c', 0.34);
+      for (const l of only !== undefined ? strokes.slice(-1) : strokes) for (let i = Math.max(3, only || 3); i < l.length; i += 3) {
+        ctx.lineWidth = 12 + 0.2 * l[i + 2]; ctx.beginPath(); ctx.moveTo(l[i - 3] + 2, l[i - 2] + 4); ctx.lineTo(l[i] + 2, l[i + 1] + 4); ctx.stroke();
+      }
     }
     ctx.restore();
   }
@@ -1507,10 +1673,14 @@ const SAVE_KEY = 'burrow-post.save', SAVE_VERSION = 1;
     if (stage !== 'village') return;
     stopLife(); hush(); stage = 'corner'; $('next').hidden = true; show('spark', false); $('gear-note').hidden = true; place('bunny', ...VILLAGE.bunny, BIG); if (bunnyBusy()) holdUp(0);
     const box = $('corner'); box.hidden = false;
-    box.innerHTML = '<h2>For grown-ups</h2><p>Village life</p>' + Object.keys(PACE).map((k) => `<button data-life="${k}" class="${save.life === k ? 'g-main' : 'g-button'}" aria-pressed="${save.life === k}"><b>${PACE[k].name}</b><span>${PACE[k].about}</span></button>`).join('') + '<button id="close" class="g-button"><b>Done</b></button>';
+    box.innerHTML = '<h2>For grown-ups</h2><p>Pictures</p><div class="row">' + Object.keys(LOOKS).map((k) => `<button data-look="${k}" class="${save.look === k ? 'g-main' : 'g-button'}" aria-pressed="${save.look === k}"><b>${LOOKS[k].name}</b><span>${LOOKS[k].about}</span></button>`).join('') + '</div><p>Village life</p>' + Object.keys(PACE).map((k) => `<button data-life="${k}" class="${save.life === k ? 'g-main' : 'g-button'}" aria-pressed="${save.life === k}"><b>${PACE[k].name}</b><span>${PACE[k].about}</span></button>`).join('') + '<button id="close" class="g-button"><b>Done</b></button>';
     for (const b of box.querySelectorAll('[data-life]')) tap(b, () => {
       save.life = b.dataset.life; store();
       for (const c of box.querySelectorAll('[data-life]')) { c.className = c === b ? 'g-main' : 'g-button'; c.setAttribute('aria-pressed', c === b); }
+    });
+    for (const b of box.querySelectorAll('[data-look]')) tap(b, () => {
+      save.look = b.dataset.look; store(); readColors(); paint();
+      for (const c of box.querySelectorAll('[data-look]')) { c.className = c === b ? 'g-main' : 'g-button'; c.setAttribute('aria-pressed', c === b); }
     });
     tap($('close'), () => { box.hidden = true; lastTouch = performance.now(); settle(); });
   }
