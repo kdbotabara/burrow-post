@@ -304,5 +304,35 @@
   "heard": "Music time. Come and dance with me.",
   "match": 1.0,
   "seconds": 2.59
+ },
+ "more-mail": {
+  "hash": "a77e33f07a8f",
+  "heard": "There is more mail to deliver. Tap the big parcel.",
+  "match": 1.0,
+  "seconds": 3.33
+ },
+ "stars": {
+  "hash": "6260133c93d3",
+  "heard": "Do you see a star? Tap it and see what happens.",
+  "match": 1.0,
+  "seconds": 2.91
+ },
+ "go-home": {
+  "hash": "c359454e8b8e",
+  "heard": "It's time to go home. Tap our little burrow.",
+  "match": 0.89,
+  "seconds": 2.65
+ },
+ "way-n": {
+  "hash": "6a5ba6dfd5f2",
+  "heard": "Go all the way down first, then back up and over.",
+  "match": 1.0,
+  "seconds": 3.9
+ },
+ "way-m": {
+  "hash": "fa68a747510e",
+  "heard": "Go all the way down first, then up and over, and up and over again.",
+  "match": 1.0,
+  "seconds": 5.09
  }
 }

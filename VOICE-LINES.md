@@ -8,7 +8,7 @@ The clips in the game now are computer-made stand-ins. To replace one, record it
 
 Small, bright and quick. Runs the meadow's first post office and is very proud of it. Excited by everything, sometimes a little out of breath. Talks to the player as a partner who is truly needed, never as a teacher.
 
-*Stand-in voice: Kokoro "Heart", 24 lines.*
+*Stand-in voice: Kokoro "Heart", 29 lines.*
 
 | ID | Line | When it is heard | How to say it |
 |---|---|---|---|
@@ -36,6 +36,11 @@ Small, bright and quick. Runs the meadow's first post office and is very proud o
 | `build-road` | **Now it needs a road! You can draw it to any door!** | The building stands. She draws a road from it to any door she likes. | Eager, like handing over the best job. |
 | `built-bakery` | **Fresh, warm buns! I am so hungry!** | The road to the bakery is done. Again whenever she taps it. | Breathes in the smell first. Long, happy "warm". |
 | `built-bandstand` | **Music time! Come and dance with me!** | The road to the bandstand is done. Again whenever she taps it. | Can hardly stand still. |
+| `more-mail` | **There is more mail to deliver! Tap the big parcel!** | Back in the village after a delivery, and again if she pauses. The big parcel button is on screen. | An invitation, never a reminder. The bunny loves this job. |
+| `stars` | **Do you see a star? Tap it, and see what happens!** | She pauses in the village while stars mark friends and buildings she has not tried. | Sharing a secret. Curious and playful. |
+| `go-home` | **Time to go home! Tap our little burrow!** | After the letter is named. A button with a picture of the burrow is on screen. | Warm and content, after a good day of work. |
+| `way-n` | **Go all the way down first! Then back up, and over!** | As the trail for the letter n opens, and again if she pauses there. | Slow and clear. The voice goes down, then up and over, like the line does. |
+| `way-m` | **Go all the way down first! Then up and over, and up and over again!** | As the trail for the letter m opens, and again if she pauses there. | Like the line above, with a bounce for each hump. |
 
 ## Mole
 
