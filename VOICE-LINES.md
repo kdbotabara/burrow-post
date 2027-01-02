@@ -8,10 +8,13 @@ The clips in the game now are computer-made stand-ins. To replace one, record it
 
 Small, bright and quick. Runs the meadow's first post office and is very proud of it. Excited by everything, sometimes a little out of breath. Talks to the player as a partner who is truly needed, never as a teacher.
 
-*Stand-in voice: Kokoro "Heart", 29 lines.*
+*Stand-in voice: Kokoro "Heart", 32 lines.*
 
 | ID | Line | When it is heard | How to say it |
 |---|---|---|---|
+| `bedtime` | **What a lovely day! I am so sleepy now. Good night!** | The last delivery of the day is done. The bunny yawns and the sun goes down. | Happy and heavy-eyed, slower with every word. "Good night" is almost a whisper. |
+| `asleep` | **Shh! Everyone is sleeping.** | She taps the sleeping bunny or a sleeping friend at night. | A cozy whisper, half asleep. Never telling her off. |
+| `morning` | **Good morning! The post office is open again!** | A grown-up has woken the village and the sun comes up. | A big stretch, then wide awake and ready to work. |
 | `ask-mole-1` | **A parcel for Mole! It is our very first one! Can you draw a trail for me?** | She taps the bunny to start the very first delivery. Mole does not live in the village yet. | Bursting with excitement: first day, first parcel. The question is hopeful, because she really is needed. |
 | `ask-mole-more` | **More mail for Mole! Can you draw a trail for me?** | She starts another delivery to Mole after he has moved in. | Cheerful and busy, like a proud little postal worker. |
 | `reveal` | **Oh, look! Your flowers made a letter!** | The view has risen, and her flowers turn out to be a letter. | Hushed amazement. The bunny is as surprised as she is. Never sounds like a teacher. |

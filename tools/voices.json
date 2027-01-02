@@ -1,4 +1,22 @@
 {
+ "bedtime": {
+  "hash": "d322efe0b0b7",
+  "heard": "What a lovely day. I am so sleepy now. Good night.",
+  "match": 1.0,
+  "seconds": 4.49
+ },
+ "asleep": {
+  "hash": "41db6ac5babf",
+  "heard": "Everyone is sleeping.",
+  "match": 0.86,
+  "seconds": 2.04
+ },
+ "morning": {
+  "hash": "53d6c96d1040",
+  "heard": "Good morning. The post office is open again.",
+  "match": 1.0,
+  "seconds": 3.12
+ },
  "ask-mole-1": {
   "hash": "24928ec61b6b",
   "heard": "A parcel for Mole. It is our very first one. Can you draw a trail for me?",
